@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PhishGuard - Analysis Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="result-page">
+
+    <div class="report-container">
+
+        <h1>Email Analysis Report</h1>
+
+        <!-- Risk Summary -->
+
+        <div class="risk-summary">
+
+            {% if result.risk_level in ["High", "High Risk"] %}
+
+                <h2 class="high-risk">
+                    Risk Score: {{ result.risk_score }}
+                </h2>
+
+                <h2 class="high-risk">
+                    Risk Level: {{ result.risk_level }}
+                </h2>
+
+            {% elif result.risk_level in ["Medium", "Medium Risk"] %}
+
+                <h2 class="medium-risk">
+                    Risk Score: {{ result.risk_score }}
+                </h2>
+
+                <h2 class="medium-risk">
+                    Risk Level: {{ result.risk_level }}
+                </h2>
+
+            {% else %}
+
+                <h2 class="low-risk">
+                    Risk Score: {{ result.risk_score }}
+                </h2>
+
+                <h2 class="low-risk">
+                    Risk Level: {{ result.risk_level }}
+                </h2>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Urgency Keywords -->
+
+        <div class="indicator-card">
+
+            <h3>
+                Urgency Keywords
+                ({{ result.urgency | length }})
+            </h3>
+
+            <ul>
+                {% for word in result.urgency %}
+                    <li>{{ word }}</li>
+                {% else %}
+                    <li>No urgency keywords detected</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <!-- Credential Keywords -->
+
+        <div class="indicator-card">
+
+            <h3>
+                Credential Keywords
+                ({{ result.credentials | length }})
+            </h3>
+
+            <ul>
+                {% for word in result.credentials %}
+                    <li>{{ word }}</li>
+                {% else %}
+                    <li>No credential keywords detected</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <!-- Extracted URLs -->
+
+        <div class="indicator-card">
+
+            <h3>
+                All Extracted URLs
+                ({{ result.urls | length }})
+            </h3>
+
+            <ul>
+                {% for url in result.urls %}
+                    <li>{{ url }}</li>
+                {% else %}
+                    <li>No URLs detected</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <!-- Suspicious URLs -->
+
+        <div class="indicator-card">
+
+            <h3>
+                Suspicious URLs
+                ({{ result.suspicious_urls | length }})
+            </h3>
+
+            <ul>
+                {% for url in result.suspicious_urls %}
+                    <li>{{ url }}</li>
+                {% else %}
+                    <li>No suspicious URLs detected</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <!-- Disclaimer -->
+
+        <p>
+            This report identifies potential phishing indicators.
+            A low risk score does not guarantee email safety.
+        </p>
+
+        <!-- PDF Download -->
+
+        <div class="report-download">
+
+            <form method="POST"
+                  action="{{ url_for('download_report') }}">
+
+                <input type="hidden"
+                       name="report_token"
+                       value="{{ report_token }}">
+
+                <button type="submit"
+                        class="download-report-btn">
+
+                    Download PDF Report
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+
+        <div class="report-actions">
+
+            <a href="{{ url_for('analyze') }}"
+               class="primary-button">
+                Analyze Another Email
+            </a>
+
+            <a href="{{ url_for('home') }}"
+               class="secondary-button">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

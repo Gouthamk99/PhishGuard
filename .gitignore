@@ -1,0 +1,38 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated PDF reports
+*.pdf
+
+# Temporary testing files
+email_limit_test.txt
+large_test.txt
+pdf_test_email.txt
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Test coverage files
+.coverage
+htmlcov/

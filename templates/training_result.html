@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Results - PhishGuard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>PhishGuard</h2>
+        <p>Cybersecurity Awareness Platform</p>
+    </header>
+
+    <main class="training-results">
+
+        <h1>Training Results</h1>
+
+        {% set accuracy = (result.score / result.total * 100) | round | int if result.total else 0 %}
+
+        <div class="score-summary">
+
+            <h2>Training Completed!</h2>
+
+            <div class="score-percentage">
+                {{ accuracy }}%
+            </div>
+
+            <p>
+                You answered {{ result.score }} out of
+                {{ result.total }} emails correctly.
+            </p>
+
+            <progress value="{{ accuracy }}" max="100">
+                {{ accuracy }}%
+            </progress>
+
+            <div class="score-stats">
+
+                <div class="stat-card">
+                    <h3>{{ result.total }}</h3>
+                    <p>Total Emails</p>
+                </div>
+
+                <div class="stat-card correct-text">
+                    <h3>{{ result.score }}</h3>
+                    <p>Correct</p>
+                </div>
+
+                <div class="stat-card incorrect-text">
+                    <h3>{{ result.total - result.score }}</h3>
+                    <p>Incorrect</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <h2>Detailed Answer Review</h2>
+
+        {% for item in result.results %}
+
+        <div class="review-card {{ 'correct-card' if item.is_correct else 'incorrect-card' }}">
+
+            <h3>Email {{ loop.index }}</h3>
+
+            <p>
+                <strong>Subject:</strong>
+                {{ item.subject }}
+            </p>
+
+            {% if item.is_correct %}
+                <p class="correct-text">
+                    Correct Answer
+                </p>
+            {% else %}
+                <p class="incorrect-text">
+                    Incorrect Answer
+                </p>
+            {% endif %}
+
+            <p>
+                <strong>Your Answer:</strong>
+                {{ item.user_answer | capitalize }}
+            </p>
+
+            <p>
+                <strong>Correct Answer:</strong>
+                {{ item.correct_answer | capitalize }}
+            </p>
+
+            <div class="security-explanation">
+
+                <h4>Security Explanation</h4>
+
+                <p>{{ item.explanation }}</p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="result-actions">
+
+            <a href="{{ url_for('training') }}"
+               class="back-button">
+                Retry Training
+            </a>
+
+            <a href="{{ url_for('home') }}"
+               class="back-button">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

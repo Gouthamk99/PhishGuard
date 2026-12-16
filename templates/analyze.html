@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard - Email Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="analyzer-page">
+
+    <div class="analyzer-container">
+
+        <h1>PhishGuard</h1>
+
+        <p class="analyzer-subtitle">
+            Email Threat Analysis System
+        </p>
+
+        <div class="analyzer-card">
+
+            <h2>Email Analyzer</h2>
+
+            <p class="analyzer-description">
+                Analyze email content to identify potential
+                phishing indicators and suspicious URLs.
+            </p>
+            {% if error %}
+    <div class="error-message" role="alert">
+        {{ error }}
+    </div>
+{% endif %}
+
+            <form action="/analyze" method="POST">
+
+                <label for="email_text">
+                    Email Content
+                </label>
+
+                <textarea
+                    id="email_text"
+                    name="email_text"
+                    rows="12"
+                    placeholder="Paste your email content here..."
+                    required></textarea>
+
+                <p class="privacy-note">
+                    Analysis is performed locally without
+                    visiting extracted URLs.
+                </p>
+
+                <button type="submit" class="analyze-button">
+                    Analyze Email
+                </button>
+
+            </form>
+
+            <a href="/" class="dashboard-link">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+        <p class="analyzer-footer">
+            PhishGuard | Cybersecurity Awareness &amp; Threat Detection
+        </p>
+
+    </div>
+
+</body>
+</html>

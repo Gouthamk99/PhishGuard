@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Email Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>PhishGuard</h2>
+        <p>Cybersecurity Awareness Platform</p>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Phishing Email Simulator</h1>
+            <p>
+                Learn how to identify phishing emails
+                and improve your cybersecurity awareness.
+            </p>
+
+            <a href="/training" class="start-button">
+                Start Awareness Training
+            </a>
+        </section>
+
+        <section class="features">
+            <div class="card">
+                <h3>Email Analysis</h3>
+                <p>Learn to identify suspicious email characteristics.</p>
+                <a href="{{ url_for('analyze') }}" class="feature-button">
+    Analyze Email
+</a>
+            </div>
+
+            <div class="card">
+                <h3>Phishing Awareness</h3>
+                <p>Understand common phishing techniques.</p>
+                <a href="{{ url_for('training') }}" class="feature-button">
+    Start Training
+</a>
+            </div>
+
+            <div class="card">
+                <h3>Security Learning</h3>
+                <p>Improve your ability to recognize online threats.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>PhishGuard | Educational Cybersecurity Project</p>
+    </footer>
+
+</body>
+</html>

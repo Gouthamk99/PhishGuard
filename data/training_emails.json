@@ -1,0 +1,47 @@
+[
+    {
+        "id": 1,
+        "sender": "support@secure-bank.example",
+        "subject": "Urgent: Your account has been suspended",
+        "body": "Your bank account has been suspended. Verify your account immediately at http://bank-verify.example/login.",
+        "is_phishing": true,
+        "explanation": "The email uses urgency, account suspension threats and a suspicious verification link.",
+        "difficulty": "easy"
+    },
+    {
+        "id": 2,
+        "sender": "hr@company.example",
+        "subject": "Weekly team meeting",
+        "body": "Hello team, our weekly meeting is scheduled for Monday at 10 AM in the conference room.",
+        "is_phishing": false,
+        "explanation": "This simulated legitimate email contains routine workplace information without suspicious requests.",
+        "difficulty": "easy"
+    },
+    {
+        "id": 3,
+        "sender": "rewards@prize-center.example",
+        "subject": "Congratulations! You won a prize",
+        "body": "You have won a new smartphone. Claim your reward by submitting your credit card details.",
+        "is_phishing": true,
+        "explanation": "Unexpected rewards and requests for sensitive financial information are common phishing indicators.",
+        "difficulty": "easy"
+    },
+    {
+        "id": 4,
+        "sender": "library@college.example",
+        "subject": "Library book return reminder",
+        "body": "This is a reminder that your borrowed library book is due next Friday.",
+        "is_phishing": false,
+        "explanation": "This simulated legitimate email provides a routine reminder without requesting sensitive information.",
+        "difficulty": "easy"
+    },
+    {
+        "id": 5,
+        "sender": "it-support@company-help.example",
+        "subject": "Scheduled security maintenance",
+        "body": "We are upgrading our email system. Please submit your current password to avoid losing access.",
+        "is_phishing": true,
+        "explanation": "Legitimate IT support teams should not ask users to disclose their passwords.",
+        "difficulty": "medium"
+    }
+]
