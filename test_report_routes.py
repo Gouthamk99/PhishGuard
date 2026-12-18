@@ -215,10 +215,30 @@ class TestReportRoutes(unittest.TestCase):
             max_age=600
         )
 
-        self.assertEqual(
-            verified_result,
-            self.result
-        )
+        expected_result = {
+            "urgency": self.result["urgency"],
+            "credentials": self.result["credentials"],
+            "urls": self.result["urls"],
+            "suspicious_urls": self.result["suspicious_urls"],
+            "risk_score": self.result["risk_score"],
+            "risk_level": self.result["risk_level"],
+            "reply_to_mismatch": self.result["reply_to_mismatch"],
+            "sender_domain_flags": self.result["sender_domain_flags"],
+            "impersonation_flags": self.result["impersonation_flags"],
+            "sender_available": bool(self.result["sender"]),
+            "reply_to_available": bool(self.result["reply_to"])
+        }
+
+        self.assertEqual(verified_result, expected_result)
+
+        for field in (
+            "headers",
+            "sender",
+            "reply_to",
+            "sender_domain",
+            "reply_to_domain"
+        ):
+            self.assertNotIn(field, verified_result)
 
         download_response = self.client.post(
             "/download-report",
@@ -232,6 +252,122 @@ class TestReportRoutes(unittest.TestCase):
         self.assertTrue(
             download_response.data.startswith(b"%PDF-")
         )
+
+
+    def test_advanced_report_token_privacy(self):
+
+        email_text = (
+            "From: private-sender@paypa1.example\n"
+            "To: private-recipient@company.example\n"
+            "Reply-To: private-reply@other.example\n"
+            "Subject: Confidential Subject Marker\n\n"
+            "Please verify your account immediately."
+        )
+
+        response = self.client.post(
+            "/analyze",
+            data={"email_text": email_text}
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        parser = ReportTokenParser()
+        parser.feed(response.get_data(as_text=True))
+
+        self.assertTrue(parser.token)
+
+        payload = report_serializer.loads(
+            parser.token,
+            max_age=600
+        )
+
+        for field in (
+            "headers",
+            "sender",
+            "reply_to",
+            "sender_domain",
+            "reply_to_domain"
+        ):
+            self.assertNotIn(field, payload)
+
+        for sensitive_value in (
+            "private-sender@paypa1.example",
+            "private-recipient@company.example",
+            "private-reply@other.example",
+            "Confidential Subject Marker"
+        ):
+            self.assertNotIn(
+                sensitive_value, str(payload)
+            )
+
+        self.assertTrue(payload["reply_to_mismatch"])
+        self.assertTrue(payload["impersonation_flags"])
+        self.assertTrue(payload["sender_available"])
+        self.assertTrue(payload["reply_to_available"])
+
+
+    def test_advanced_pdf_report(self):
+
+        from io import BytesIO
+        from pypdf import PdfReader
+
+        email_text = (
+            "From: support@paypa1.example\n"
+            "Reply-To: verify@other.example\n"
+            "Subject: Urgent\n\n"
+            "Please verify your account immediately."
+        )
+
+        response = self.client.post(
+            "/analyze",
+            data={"email_text": email_text}
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        parser = ReportTokenParser()
+        parser.feed(response.get_data(as_text=True))
+
+        self.assertTrue(parser.token)
+
+        download = self.client.post(
+            "/download-report",
+            data={"report_token": parser.token}
+        )
+
+        self.assertEqual(download.status_code, 200)
+        self.assertTrue(download.data.startswith(b"%PDF-"))
+
+        reader = PdfReader(BytesIO(download.data))
+
+        pdf_text = "\n".join(
+            page.extract_text() or ""
+            for page in reader.pages
+        )
+
+        self.assertIn(
+            "Advanced Sender Analysis", pdf_text
+        )
+
+        self.assertIn(
+            "Possible paypal domain impersonation",
+            pdf_text
+        )
+
+        self.assertIn(
+            "Sender and Reply-To domains do not match",
+            pdf_text
+        )
+
+        self.assertNotIn(
+            "support@paypa1.example", pdf_text
+        )
+
+        self.assertNotIn(
+            "verify@other.example", pdf_text
+        )
+
+
 
     # Test 12: Analysis page cache protection
 

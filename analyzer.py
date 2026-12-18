@@ -1,8 +1,349 @@
-
 import re
 import ipaddress
 from urllib.parse import urlparse
+from email import policy
+from email.parser import Parser
+from difflib import SequenceMatcher
 
+TRUSTED_BRANDS = {
+    "paypal": ["paypal.com"],
+    "google": ["google.com", "gmail.com"],
+    "microsoft": ["microsoft.com", "outlook.com", "live.com"],
+    "amazon": ["amazon.com", "amazon.in"],
+    "apple": ["apple.com", "icloud.com"],
+    "netflix": ["netflix.com"],
+    "facebook": ["facebook.com"],
+    "instagram": ["instagram.com"],
+    "hdfc": ["hdfcbank.com"],
+    "sbi": ["sbi.co.in", "onlinesbi.sbi"]
+}
+
+def extract_email_headers(email_text):
+
+    header_names = {
+        "from": "From",
+        "to": "To",
+        "reply_to": "Reply-To",
+        "subject": "Subject",
+        "date": "Date",
+        "return_path": "Return-Path",
+        "message_id": "Message-ID"
+    }
+
+    headers = dict.fromkeys(header_names, "")
+
+    normalized = email_text.replace(
+        "\r\n", "\n"
+    ).replace("\r", "\n")
+
+    header_block, separator, _ = normalized.partition("\n\n")
+
+    # Require a separate header block.
+    if not separator:
+        return headers
+
+    lines = header_block.splitlines()
+
+    if not lines:
+        return headers
+
+    # Reject malformed header blocks.
+    for index, line in enumerate(lines):
+
+        if line.startswith((" ", "\t")):
+
+            if index == 0:
+                return headers
+
+            continue
+
+        if not re.match(r"^[!-9;-~]+:", line):
+            return headers
+
+    try:
+
+        message = Parser(
+            policy=policy.default
+        ).parsestr(
+            header_block + "\n\n",
+            headersonly=True
+        )
+
+        if message.defects:
+            return headers
+
+        for key, name in header_names.items():
+
+            values = message.get_all(name, [])
+
+            # Ignore duplicate or malformed headers.
+            if len(values) != 1:
+                continue
+
+            value = values[0]
+
+            if getattr(value, "defects", ()):
+                continue
+
+            if key in ("from", "reply_to"):
+
+                if len(getattr(value, "addresses", ())) != 1:
+                    continue
+
+            headers[key] = str(value)
+
+    except (ValueError, TypeError, IndexError):
+        return dict.fromkeys(header_names, "")
+
+    return headers
+
+
+def extract_email_address(header_value):
+
+    if not header_value:
+        return ""
+
+    try:
+
+        message = Parser(
+            policy=policy.default
+        ).parsestr(
+            "From: " + header_value + "\n\n",
+            headersonly=True
+        )
+
+        header = message["From"]
+
+        if header is None or header.defects:
+            return ""
+
+        if len(header.addresses) != 1:
+            return ""
+
+        address = header.addresses[0].addr_spec
+
+        if not extract_email_domain(address):
+            return ""
+
+        return address.strip().lower()
+
+    except (ValueError, TypeError, IndexError):
+        return ""
+
+
+def extract_email_domain(email_address):
+
+    if email_address.count("@") != 1:
+        return ""
+
+    local_part, domain = email_address.rsplit("@", 1)
+
+    if not local_part or not domain:
+        return ""
+
+    if any(char.isspace() for char in email_address):
+        return ""
+
+    domain = domain.lower().rstrip(".")
+
+    # Handle IP-based domains.
+    ip_candidate = domain.strip("[]")
+
+    if ip_candidate.startswith("ipv6:"):
+        ip_candidate = ip_candidate[5:]
+
+    try:
+        return str(ipaddress.ip_address(ip_candidate))
+    except ValueError:
+        pass
+
+    try:
+        domain = domain.encode("idna").decode("ascii")
+    except UnicodeError:
+        return ""
+
+    if len(domain) > 253:
+        return ""
+
+    labels = domain.split(".")
+
+    if len(labels) < 2:
+        return ""
+
+    for label in labels:
+
+        if not re.fullmatch(
+            r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?",
+            label
+        ):
+            return ""
+
+    return domain
+
+
+def detect_reply_to_mismatch(headers):
+
+    sender = extract_email_address(
+        headers.get("from", "")
+    )
+
+    reply_to = extract_email_address(
+        headers.get("reply_to", "")
+    )
+
+    sender_domain = extract_email_domain(sender)
+
+    reply_to_domain = extract_email_domain(reply_to)
+
+    if not sender_domain or not reply_to_domain:
+        return False
+
+    return sender_domain != reply_to_domain
+
+def detect_suspicious_sender_domain(domain):
+
+    flags = []
+
+    if not domain:
+        return flags
+
+    domain = domain.strip().lower()
+
+    if not domain:
+        return flags
+
+    # Check for IP-based domains
+    try:
+        ipaddress.ip_address(domain.strip("[]"))
+        flags.append("IP-based sender domain")
+
+    except ValueError:
+        pass
+
+    # Check for excessive domain length
+    if len(domain) > 50:
+        flags.append("Unusually long sender domain")
+
+    # Check for excessive hyphens
+    hyphen_count = sum(
+    label[4:].count("-")
+    if label.startswith("xn--")
+    else label.count("-")
+    for label in domain.split(".")
+    )
+
+    if hyphen_count >= 3:
+        flags.append("Excessive hyphens in sender domain")
+
+    # Check for multiple domain labels
+    if domain.count(".") >= 4:
+        flags.append("Multiple domain labels")
+
+    # Check for Punycode
+    if any(label.startswith("xn--") for label in domain.split(".")):
+        flags.append("Punycode sender domain")
+
+    # Check for suspicious keywords
+    suspicious_keywords = [
+        "verify",
+        "login",
+        "secure",
+        "account",
+        "update",
+        "password",
+        "banking"
+    ]
+
+    domain_words = re.split(r"[.-]", domain)
+
+    detected_keywords = [
+        keyword
+        for keyword in suspicious_keywords
+        if keyword in domain_words
+    ]
+
+    if len(detected_keywords) >= 2:
+        flags.append("Multiple suspicious keywords in sender domain")
+
+    return flags
+
+def normalize_lookalike(text):
+
+    replacements = str.maketrans({
+        "0": "o",
+        "1": "l",
+        "3": "e",
+        "4": "a",
+        "5": "s",
+        "7": "t"
+    })
+
+    return text.lower().translate(replacements)
+
+def detect_domain_impersonation(domain):
+
+    flags = []
+
+    if not domain:
+        return flags
+
+    domain = domain.strip().lower().rstrip(".")
+
+    if not domain:
+        return flags
+
+    # Check trusted domains and their subdomains
+    for trusted_domains in TRUSTED_BRANDS.values():
+
+        for trusted_domain in trusted_domains:
+
+            if (
+                domain == trusted_domain
+                or domain.endswith("." + trusted_domain)
+            ):
+                return flags
+
+    # Extract candidate brand names
+    labels = domain.split(".")
+
+    candidates = labels[:-1]
+
+    for candidate in candidates:
+
+        normalized = normalize_lookalike(candidate)
+
+        for brand in TRUSTED_BRANDS:
+
+            flag = ""
+
+            # Exact brand or character substitution
+            if normalized == brand:
+
+                flag = f"Possible {brand} domain impersonation"
+
+            # Brand embedded in an unrelated domain
+            elif brand in normalized.split("-"):
+
+                flag = f"Possible {brand} domain impersonation"
+
+            # Similar-looking domain name
+            elif len(brand) >= 5:
+
+                similarity = SequenceMatcher(
+                    None,
+                    normalized,
+                    brand
+                ).ratio()
+
+                if similarity >= 0.85:
+
+                    flag = f"Possible {brand} typosquatting"
+
+            if flag and flag not in flags:
+
+                flags.append(flag)
+
+    return flags
 
 def extract_urls(email_text):
 
@@ -86,14 +427,36 @@ def inspect_urls(urls):
             
     return suspicious_urls   
 
-def calculate_risk_score(urgency,credentials,suspicious_urls):
-    score=0
-    score+=len(urgency)*10
-    score+=len(credentials)*15
-    score+=len(suspicious_urls)*20
+def calculate_risk_score(
+    urgency,
+    credentials,
+    suspicious_urls,
+    reply_to_mismatch=False,
+    sender_domain_flags=None,
+    impersonation_flags=None
+):
 
-    return min(score,100)    
- 
+    score = 0
+
+    # Existing detection rules
+    score += len(urgency) * 10
+    score += len(credentials) * 15
+    score += len(suspicious_urls) * 20
+
+    # Reply-To mismatch
+    if reply_to_mismatch:
+        score += 20
+
+    # Suspicious sender domain
+    if sender_domain_flags:
+        score += min(len(sender_domain_flags) * 10, 30)
+
+    # Domain impersonation
+    if impersonation_flags:
+        score += 35
+
+    return min(score, 100)
+
 def classify_risk(score):
     if score >= 60:
         return "High Risk"
@@ -150,6 +513,8 @@ def detect_credentials(cleaned_text):
     return detected_credentials
 
 def analyze_email(email_text):
+
+    # Existing email analysis
     cleaned_text = process_email(email_text)
 
     urgency = detect_urgency(cleaned_text)
@@ -160,10 +525,43 @@ def analyze_email(email_text):
 
     suspicious_urls = inspect_urls(urls)
 
+    # Email header extraction
+    headers = extract_email_headers(email_text)
+
+    # Sender and Reply-To extraction
+    sender = extract_email_address(
+        headers.get("from", "")
+    )
+
+    reply_to = extract_email_address(
+        headers.get("reply_to", "")
+    )
+
+    sender_domain = extract_email_domain(sender)
+
+    reply_to_domain = extract_email_domain(reply_to)
+
+    # Reply-To mismatch detection
+    reply_to_mismatch = detect_reply_to_mismatch(headers)
+
+    # Suspicious sender domain detection
+    sender_domain_flags = detect_suspicious_sender_domain(
+        sender_domain
+    )
+
+    # Domain impersonation detection
+    impersonation_flags = detect_domain_impersonation(
+        sender_domain
+    )
+
+    # Advanced risk scoring
     score = calculate_risk_score(
         urgency,
         credentials,
-        suspicious_urls
+        suspicious_urls,
+        reply_to_mismatch,
+        sender_domain_flags,
+        impersonation_flags
     )
 
     risk_level = classify_risk(score)
@@ -173,6 +571,14 @@ def analyze_email(email_text):
         "credentials": credentials,
         "urls": urls,
         "suspicious_urls": suspicious_urls,
+        "headers": headers,
+        "sender": sender,
+        "reply_to": reply_to,
+        "sender_domain": sender_domain,
+        "reply_to_domain": reply_to_domain,
+        "reply_to_mismatch": reply_to_mismatch,
+        "sender_domain_flags": sender_domain_flags,
+        "impersonation_flags": impersonation_flags,
         "risk_score": score,
         "risk_level": risk_level
     }

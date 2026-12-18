@@ -1,125 +1,366 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Training Results - PhishGuard</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block title %}Training Assessment Report{% endblock %}
 
-    <header>
-        <h2>PhishGuard</h2>
-        <p>Cybersecurity Awareness Platform</p>
-    </header>
+{% block content %}
 
-    <main class="training-results">
+{% set accuracy = (result.score / result.total * 100)
+    | round | int if result.total else 0 %}
 
-        <h1>Training Results</h1>
+{% set incorrect = result.total - result.score %}
 
-        {% set accuracy = (result.score / result.total * 100) | round | int if result.total else 0 %}
+{% set performance = "excellent" if accuracy >= 80
+    else "average" if accuracy >= 50 else "poor" %}
 
-        <div class="score-summary">
 
-            <h2>Training Completed!</h2>
+<!-- PAGE HEADING -->
 
-            <div class="score-percentage">
+<section class="pg-page-heading">
+
+    <span class="pg-eyebrow">
+        // ASSESSMENT REPORT
+    </span>
+
+    <h1 class="pg-page-title">
+        Training Results
+    </h1>
+
+    <p class="pg-page-description">
+        Review your threat identification performance
+        and strengthen your cybersecurity awareness.
+    </p>
+
+</section>
+
+
+<!-- PERFORMANCE SUMMARY -->
+
+<section class="pg-card pg-result-summary
+                pg-performance-{{ performance }}">
+
+    <div class="pg-score-gauge">
+
+        <svg viewBox="0 0 160 160"
+             role="img"
+             aria-label="Accuracy: {{ accuracy }} percent">
+
+            <circle class="pg-gauge-track"
+                    cx="80" cy="80" r="65"/>
+
+            <circle class="pg-gauge-progress"
+                    cx="80" cy="80" r="65"
+                    pathLength="100"
+                    stroke-dasharray="{{ accuracy }} 100"
+                    transform="rotate(-90 80 80)"/>
+
+            <text x="80" y="80"
+                  class="pg-gauge-number pg-accuracy-number">
                 {{ accuracy }}%
-            </div>
+            </text>
 
-            <p>
-                You answered {{ result.score }} out of
-                {{ result.total }} emails correctly.
-            </p>
+            <text x="80" y="103"
+                  class="pg-gauge-label">
+                ACCURACY
+            </text>
 
-            <progress value="{{ accuracy }}" max="100">
-                {{ accuracy }}%
-            </progress>
+        </svg>
 
-            <div class="score-stats">
+    </div>
 
-                <div class="stat-card">
-                    <h3>{{ result.total }}</h3>
-                    <p>Total Emails</p>
-                </div>
+    <div class="pg-result-overview">
 
-                <div class="stat-card correct-text">
-                    <h3>{{ result.score }}</h3>
-                    <p>Correct</p>
-                </div>
+        <span class="pg-eyebrow">
+            // ASSESSMENT COMPLETE
+        </span>
 
-                <div class="stat-card incorrect-text">
-                    <h3>{{ result.total - result.score }}</h3>
-                    <p>Incorrect</p>
-                </div>
+        <h2 class="pg-result-risk-title">
 
-            </div>
-
-        </div>
-
-        <h2>Detailed Answer Review</h2>
-
-        {% for item in result.results %}
-
-        <div class="review-card {{ 'correct-card' if item.is_correct else 'incorrect-card' }}">
-
-            <h3>Email {{ loop.index }}</h3>
-
-            <p>
-                <strong>Subject:</strong>
-                {{ item.subject }}
-            </p>
-
-            {% if item.is_correct %}
-                <p class="correct-text">
-                    Correct Answer
-                </p>
+            {% if accuracy == 100 %}
+                Perfect Score
+            {% elif accuracy >= 80 %}
+                Excellent Performance
+            {% elif accuracy >= 50 %}
+                Good Progress
             {% else %}
-                <p class="incorrect-text">
-                    Incorrect Answer
-                </p>
+                Improvement Needed
             {% endif %}
 
-            <p>
-                <strong>Your Answer:</strong>
-                {{ item.user_answer | capitalize }}
-            </p>
+        </h2>
 
-            <p>
-                <strong>Correct Answer:</strong>
-                {{ item.correct_answer | capitalize }}
-            </p>
+        <p class="pg-mono">
+            Score: {{ result.score }}/{{ result.total }}
+        </p>
 
-            <div class="security-explanation">
+        <p class="pg-card-description">
+            You correctly classified {{ result.score }}
+            out of {{ result.total }} simulated emails.
+            Review the explanations below to improve
+            your threat detection skills.
+        </p>
 
-                <h4>Security Explanation</h4>
+        <div class="pg-score-track">
 
-                <p>{{ item.explanation }}</p>
+            <div class="pg-score-fill"
+                 style="width: {{ accuracy }}%">
 
             </div>
 
         </div>
 
-        {% endfor %}
+        <div class="pg-score-labels">
+            <span>0%</span>
+            <span>50%</span>
+            <span>100%</span>
+        </div>
 
-        <div class="result-actions">
+    </div>
 
-            <a href="{{ url_for('training') }}"
-               class="back-button">
-                Retry Training
-            </a>
+</section>
 
-            <a href="{{ url_for('home') }}"
-               class="back-button">
-                Back to Dashboard
-            </a>
+
+<!-- ASSESSMENT STATISTICS -->
+
+<section class="pg-training-result-stats">
+
+    <article class="pg-card pg-stat-card">
+
+        <span class="pg-stat-label">
+            Total Scenarios
+        </span>
+
+        <strong class="pg-stat-number">
+            {{ result.total }}
+        </strong>
+
+        <span class="pg-helper-text">
+            Emails evaluated
+        </span>
+
+    </article>
+
+
+    <article class="pg-card pg-stat-card">
+
+        <span class="pg-stat-label">
+            Correct Answers
+        </span>
+
+        <strong class="pg-stat-number pg-stat-zero">
+            {{ result.score }}
+        </strong>
+
+        <span class="pg-helper-text">
+            Correctly classified
+        </span>
+
+    </article>
+
+
+    <article class="pg-card pg-stat-card">
+
+        <span class="pg-stat-label">
+            Incorrect Answers
+        </span>
+
+        <strong class="pg-stat-number pg-stat-incorrect">
+            {{ incorrect }}
+        </strong>
+
+        <span class="pg-helper-text">
+            Review recommended
+        </span>
+
+    </article>
+
+</section>
+
+
+<!-- DETAILED SCENARIO REVIEW -->
+
+<section class="pg-review-heading">
+
+    <span class="pg-eyebrow">
+        // DETAILED ANSWER REVIEW
+    </span>
+
+    <h2 class="pg-card-title">
+        Scenario Analysis
+    </h2>
+
+    <p class="pg-card-description">
+        Compare your answers with the correct
+        classifications and review each explanation.
+    </p>
+
+</section>
+
+
+<div class="pg-review-list">
+
+    {% for item in result.results %}
+
+    <article class="pg-card pg-review-card
+        {{ 'pg-review-correct' if item.is_correct
+           else 'pg-review-incorrect' }}">
+
+        <div class="pg-review-header">
+
+            <span class="pg-scenario-number">
+                SCENARIO_{{ "%02d" | format(loop.index) }}
+            </span>
+
+            <span class="pg-review-status">
+
+                {% if item.is_correct %}
+                    [✓] CORRECT
+                {% else %}
+                    [×] INCORRECT
+                {% endif %}
+
+            </span>
 
         </div>
 
-    </main>
 
-</body>
-</html>
+        <h3 class="pg-card-title">
+            {{ item.subject }}
+        </h3>
+
+
+        <!-- ANSWER COMPARISON -->
+
+        <div class="pg-review-answer-grid">
+
+            <div class="pg-review-answer">
+
+                <span>Your Answer</span>
+
+                <strong class="{{ 'pg-answer-correct-text'
+                    if item.is_correct
+                    else 'pg-answer-incorrect-text' }}">
+
+                    {{ item.user_answer | capitalize }}
+
+                </strong>
+
+            </div>
+
+
+            <div class="pg-review-answer">
+
+                <span>Correct Answer</span>
+
+                <strong class="pg-answer-correct-text">
+
+                    {{ item.correct_answer | capitalize }}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- SECURITY EXPLANATION -->
+
+        <div class="pg-security-explanation">
+
+            <span class="pg-eyebrow">
+                // SECURITY EXPLANATION
+            </span>
+
+            <p>{{ item.explanation }}</p>
+
+        </div>
+
+    </article>
+
+    {% else %}
+
+        <section class="pg-card pg-result-section">
+            <p>No assessment details available.</p>
+        </section>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- NEXT ACTIONS -->
+
+<section class="pg-card pg-result-section pg-review-actions">
+
+    <span class="pg-eyebrow">
+        // CONTINUE TRAINING
+    </span>
+
+    <h2 class="pg-card-title">
+        Strengthen Your Defenses
+    </h2>
+
+    <p class="pg-card-description">
+        Practice identifying suspicious emails
+        and apply what you have learned.
+    </p>
+
+    <div class="pg-result-actions">
+
+        <a href="{{ url_for('training') }}"
+           class="pg-btn pg-btn-primary">
+
+            <svg width="20" height="20"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M20 11a8 8 0 1 0-2 6"/>
+                <path d="M20 4v7h-7"/>
+
+            </svg>
+
+            Retry Training
+
+        </a>
+
+        <a href="{{ url_for('analyze') }}"
+           class="pg-btn pg-btn-secondary">
+
+            Open Email Analyzer
+
+        </a>
+
+        <a href="{{ url_for('home') }}"
+           class="pg-btn pg-btn-secondary">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="pg-disclaimer">
+
+    <div>
+
+        <h3>Training Notice</h3>
+
+        <p>
+            This assessment measures performance on
+            simulated email scenarios. A high score
+            does not guarantee protection against
+            real-world phishing attacks.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

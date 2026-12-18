@@ -30,7 +30,7 @@ report_serializer = URLSafeTimedSerializer(
     salt="phishguard-pdf-report"
 )
 
-REPORT_TOKEN_MAX_AGE = 6000
+REPORT_TOKEN_MAX_AGE = 600
 
 # Dashboard Route
 
@@ -99,7 +99,24 @@ def analyze():
 
         # Generate signed report token
 
-        report_token = report_serializer.dumps(result)
+        
+        # Include only information required by the PDF report.
+        report_data = {
+            "urgency": result["urgency"],
+            "credentials": result["credentials"],
+            "urls": result["urls"],
+            "suspicious_urls": result["suspicious_urls"],
+            "risk_score": result["risk_score"],
+            "risk_level": result["risk_level"],
+            "reply_to_mismatch": result["reply_to_mismatch"],
+            "sender_domain_flags": result["sender_domain_flags"],
+            "impersonation_flags": result["impersonation_flags"],
+            "sender_available": bool(result["sender"]),
+            "reply_to_available": bool(result["reply_to"])
+        }
+
+        report_token = report_serializer.dumps(report_data)
+
 
         # Generate response
 

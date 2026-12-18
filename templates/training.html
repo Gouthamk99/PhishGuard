@@ -1,104 +1,387 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Phishing Awareness Training</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
 
-    <header>
-        <h2>PhishGuard</h2>
-        <p>Cybersecurity Awareness Platform</p>
-    </header>
+{% block title %}Phishing Awareness Training{% endblock %}
 
-    <p>Total training emails: {{ emails | length }}</p>
+{% block content %}
 
-    <form method="POST" action="{{ url_for('training') }}">
+<!-- PAGE HEADING -->
 
-        <div class="training-container">
+<section class="pg-page-heading">
 
-            {% for email in emails %}
+    <span class="pg-eyebrow">
+        // SECURITY AWARENESS LAB
+    </span>
 
-            <div class="training-email">
+    <h1 class="pg-page-title">
+        Phishing Training Lab
+    </h1>
 
-                <h3>Email {{ loop.index }}</h3>
+    <p class="pg-page-description">
+        Train your instincts. Identify suspicious emails
+        and improve your threat detection skills.
+    </p>
 
-                <p>
-                    <strong>From:</strong>
-                    {{ email.sender }}
-                </p>
+</section>
 
-                <p>
-                    <strong>Subject:</strong>
-                    {{ email.subject }}
-                </p>
 
-                <p>
-                    <strong>Difficulty:</strong>
-                    {{ email.difficulty }}
-                </p>
+<!-- TRAINING OVERVIEW -->
 
-                <div class="email-body">
-                    {{ email.body }}
+<section class="pg-card pg-training-overview">
+
+    <div>
+
+        <span class="pg-eyebrow">
+            // ACTIVE ASSESSMENT
+        </span>
+
+        <h2 class="pg-card-title">
+            Email Classification Challenge
+        </h2>
+
+        <p class="pg-card-description">
+            Examine each simulated email and determine
+            whether it is legitimate or phishing.
+        </p>
+
+    </div>
+
+    <div class="pg-training-count">
+
+        <strong>{{ emails | length }}</strong>
+
+        <span>Total training emails</span>
+
+    </div>
+
+</section>
+
+
+<!-- TRAINING WORKSPACE -->
+
+<div class="pg-training-layout">
+
+    <form method="POST"
+          action="{{ url_for('training') }}"
+          class="pg-training-form">
+
+        {% if error %}
+
+            <div class="pg-training-error" role="alert">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        {% for email in emails %}
+
+        <article class="pg-card pg-scenario-card">
+
+            <!-- SCENARIO HEADER -->
+
+            <div class="pg-scenario-header">
+
+                <span class="pg-scenario-number">
+                    SCENARIO_{{ "%02d" | format(loop.index) }}
+                </span>
+
+                <span class="pg-difficulty">
+                    {{ email.difficulty | upper }}
+                </span>
+
+            </div>
+
+
+            <!-- EMAIL INFORMATION -->
+
+            <div class="pg-scenario-heading">
+
+                <div class="pg-card-icon">
+
+                    <svg width="24" height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <rect x="3" y="5"
+                              width="18" height="14"
+                              rx="2"/>
+
+                        <path d="m3 7 9 6 9-6"/>
+
+                    </svg>
+
                 </div>
 
-                <div class="answer-options">
+                <div class="pg-scenario-details">
 
-                    <label>
-                        <input
-                            type="radio"
-                            name="answer_{{ email.id }}"
-                            value="legitimate"
-                            required
-                        >
-                        Legitimate
-                    </label>
+                    <h2 class="pg-card-title">
+                        {{ email.subject }}
+                    </h2>
 
-                    <label>
-                        <input
-                            type="radio"
-                            name="answer_{{ email.id }}"
-                            value="phishing"
-                            required
-                        >
-                        Phishing
-                    </label>
+                    <p>
+                        <span>From:</span>
+                        {{ email.sender }}
+                    </p>
 
                 </div>
 
             </div>
 
-            {% endfor %}
 
-        </div>
+            <!-- EMAIL BODY -->
 
-        <button type="submit" class="submit-training">
-            Submit Answers
-        </button>
+            <div class="pg-simulated-email">
+
+                <span class="pg-email-body-label">
+                    // MESSAGE CONTENT
+                </span>
+
+                <div class="pg-simulated-body">{{ email.body }}</div>
+
+            </div>
+
+
+            <!-- ANSWER OPTIONS -->
+
+            <fieldset class="pg-answer-fieldset">
+
+                <legend>
+                    Classify this email
+                </legend>
+
+                <div class="pg-answer-grid">
+
+                    <label class="pg-answer-option
+                                  pg-answer-legitimate">
+
+                        <input type="radio"
+                               name="answer_{{ email.id }}"
+                               value="legitimate"
+                               required>
+
+                        <span class="pg-answer-content">
+
+                            <svg width="26" height="26"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/>
+
+                                <path d="m9 12 2 2 4-4"/>
+
+                            </svg>
+
+                            <strong>Legitimate</strong>
+
+                            <small>
+                                Appears trustworthy
+                            </small>
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="pg-answer-option
+                                  pg-answer-phishing">
+
+                        <input type="radio"
+                               name="answer_{{ email.id }}"
+                               value="phishing"
+                               required>
+
+                        <span class="pg-answer-content">
+
+                            <svg width="26" height="26"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/>
+
+                                <path d="M12 8v4"/>
+
+                                <path d="M12 16h.01"/>
+
+                            </svg>
+
+                            <strong>Phishing</strong>
+
+                            <small>
+                                Potential security threat
+                            </small>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+        </article>
+
+        {% else %}
+
+            <section class="pg-card pg-scenario-card">
+
+                <p>No training scenarios are available.</p>
+
+            </section>
+
+        {% endfor %}
+
+
+        <!-- SUBMISSION -->
+
+        {% if emails %}
+
+        <section class="pg-card pg-training-submit">
+
+            <div>
+
+                <h2 class="pg-card-title">
+                    Ready to submit?
+                </h2>
+
+                <p class="pg-helper-text">
+                    Answer every scenario to receive
+                    your assessment results.
+                </p>
+
+            </div>
+
+            <button type="submit"
+                    class="pg-btn pg-btn-primary">
+
+                Submit Answers
+
+                <span aria-hidden="true">→</span>
+
+            </button>
+
+        </section>
+
+        {% endif %}
 
     </form>
 
-    <main class="hero">
-        <h1>Phishing Awareness Training</h1>
 
-        <p>
-            Welcome to your phishing awareness training.
-            Learn to recognize suspicious emails.
-        </p>
+    <!-- TRAINING SIDEBAR -->
 
-        <h3>What will you learn?</h3>
+    <aside class="pg-training-sidebar">
 
-        <p>1. Identifying suspicious senders</p>
-        <p>2. Recognizing malicious links</p>
-        <p>3. Detecting urgent and suspicious messages</p>
-        <p>4. Identifying email attachments that may be dangerous</p>
+        <section class="pg-card pg-result-section">
 
-        <br>
+            <span class="pg-eyebrow">
+                // MISSION BRIEFING
+            </span>
 
-        <a href="/" class="back-button">Back to Dashboard</a>
-    </main>
+            <h2 class="pg-card-title">
+                Training Objectives
+            </h2>
 
-</body>
-</html>
+            <ul class="pg-recommendation-list">
+
+                {% for objective in [
+                    "Identify suspicious senders",
+                    "Recognize malicious links",
+                    "Detect urgency and pressure tactics",
+                    "Recognize credential requests",
+                    "Identify brand impersonation"
+                ] %}
+
+                <li>
+
+                    <span aria-hidden="true">[+]</span>
+
+                    {{ objective }}
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </section>
+
+
+        <section class="pg-card pg-result-section">
+
+            <span class="pg-eyebrow">
+                // ASSESSMENT RULES
+            </span>
+
+            <h2 class="pg-card-title">
+                Instructions
+            </h2>
+
+            <ol class="pg-training-instructions">
+
+                <li>Read each email carefully.</li>
+
+                <li>Inspect the sender and message.</li>
+
+                <li>Select one answer per scenario.</li>
+
+                <li>Submit your completed assessment.</li>
+
+                <li>Review your security explanations.</li>
+
+            </ol>
+
+        </section>
+
+
+        <section class="pg-card pg-result-section">
+
+            <span class="pg-eyebrow">
+                // SAFE ENVIRONMENT
+            </span>
+
+            <h2 class="pg-card-title">
+                Simulation Mode
+            </h2>
+
+            <p class="pg-card-description">
+                These scenarios are provided for
+                cybersecurity awareness and education.
+                No email is sent by this assessment.
+            </p>
+
+        </section>
+
+    </aside>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<div class="pg-training-bottom">
+
+    <a href="{{ url_for('home') }}"
+       class="pg-btn pg-btn-secondary">
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>
+
+{% endblock %}

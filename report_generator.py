@@ -76,9 +76,12 @@ def generate_pdf_report(result):
     risk_level = result["risk_level"]
 
     risk_colors = {
-        "Low": colors.HexColor("#15803d"),
-        "Medium": colors.HexColor("#b45309"),
-        "High": colors.HexColor("#dc2626")
+    "Low": colors.HexColor("#15803d"),
+    "Medium": colors.HexColor("#b45309"),
+    "High": colors.HexColor("#dc2626"),
+    "Low Risk": colors.HexColor("#15803d"),
+    "Medium Risk": colors.HexColor("#b45309"),
+    "High Risk": colors.HexColor("#dc2626")
     }
 
     risk_color = risk_colors.get(
@@ -137,13 +140,27 @@ def generate_pdf_report(result):
         )
     )
 
+    
     summary_data = [
         ["Detection Category", "Count"],
         ["Urgency Indicators", len(result["urgency"])],
         ["Credential Indicators", len(result["credentials"])],
         ["Total URLs", len(result["urls"])],
-        ["Suspicious URLs", len(result["suspicious_urls"])]
+        ["Suspicious URLs", len(result["suspicious_urls"])],
+        [
+            "Reply-To Mismatch",
+            int(result.get("reply_to_mismatch", False))
+        ],
+        [
+            "Sender Domain Indicators",
+            len(result.get("sender_domain_flags", []))
+        ],
+        [
+            "Domain Impersonation Indicators",
+            len(result.get("impersonation_flags", []))
+        ]
     ]
+
 
     summary_table = Table(
         summary_data,
@@ -217,7 +234,73 @@ def generate_pdf_report(result):
 
         elements.append(Spacer(1, 15))
 
-    # Security recommendations
+
+    # Advanced sender analysis
+
+    elements.append(
+        Paragraph(
+            "6. Advanced Sender Analysis",
+            styles["Heading2"]
+        )
+    )
+
+    sender_findings = []
+
+    if result.get("reply_to_mismatch"):
+
+        sender_findings.append(
+            "Sender and Reply-To domains do not match."
+        )
+
+    elif (
+        result.get("sender_available")
+        and result.get("reply_to_available")
+    ):
+
+        sender_findings.append(
+            "No Reply-To domain mismatch detected."
+        )
+
+    else:
+
+        sender_findings.append(
+            "Insufficient valid header information "
+            "to assess Reply-To mismatch."
+        )
+
+    sender_findings.extend(
+        result.get("sender_domain_flags", [])
+    )
+
+    sender_findings.extend(
+        result.get("impersonation_flags", [])
+    )
+
+    for finding in sender_findings:
+
+        elements.append(
+            Paragraph(
+                escape(str(finding)),
+                styles["Normal"]
+            )
+        )
+
+        elements.append(Spacer(1, 5))
+
+    elements.append(Spacer(1, 10))
+
+    elements.append(
+        Paragraph(
+            "Sender analysis is heuristic and does not "
+            "verify SPF, DKIM, DMARC or sender authenticity.",
+            styles["Italic"]
+        )
+    )
+
+    elements.append(Spacer(1, 15))
+
+
+    # 7. Security recommendations
 
     elements.append(
         Paragraph(

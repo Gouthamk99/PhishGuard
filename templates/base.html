@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080c0a">
+
+    <title>
+        {% block title %}Dashboard{% endblock %} | PhishGuard
+    </title>
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='dashboard.css') }}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="pg-app">
+
+    <a href="#main-content" class="skip-link">
+        Skip to content
+    </a>
+
+    <!-- Navigation -->
+
+    <header class="pg-header">
+
+        <div class="pg-navbar pg-container">
+
+            <a href="{{ url_for('home') }}" class="pg-brand">
+
+                <div class="pg-brand-icon" aria-hidden="true">
+                    <svg width="30" height="30"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+
+                        <path d="m9 12 2 2 4-4"/>
+
+                    </svg>
+                </div>
+
+                <div class="pg-brand-text">
+                    <span class="pg-brand-name">
+                        PHISH<span>GUARD</span>
+                    </span>
+
+                    <span class="pg-brand-subtitle">
+                        THREAT DETECTION SYSTEM
+                    </span>
+                </div>
+
+            </a>
+
+            <nav class="pg-nav" aria-label="Main navigation">
+
+                <a href="{{ url_for('home') }}"
+                   class="pg-nav-link
+                   {% if request.endpoint == 'home' %}active{% endif %}"
+                   {% if request.endpoint == 'home' %}
+                   aria-current="page"
+                   {% endif %}>
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('analyze') }}"
+                   class="pg-nav-link
+                   {% if request.endpoint == 'analyze' %}active{% endif %}"
+                   {% if request.endpoint == 'analyze' %}
+                   aria-current="page"
+                   {% endif %}>
+                    Email Analyzer
+                </a>
+
+                <a href="{{ url_for('training') }}"
+                   class="pg-nav-link
+                   {% if request.endpoint == 'training' %}active{% endif %}"
+                   {% if request.endpoint == 'training' %}
+                   aria-current="page"
+                   {% endif %}>
+                    Training Lab
+                </a>
+
+            </nav>
+
+            <div class="pg-system-status">
+                <span class="pg-status-dot"></span>
+                PHISHGUARD v2.0
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- Main Page Content -->
+
+    <main id="main-content" class="pg-main pg-container">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="pg-footer">
+
+        <div class="pg-container pg-footer-content">
+
+            <div>
+                <span class="pg-footer-brand">
+                    PHISHGUARD
+                </span>
+
+                <p>
+                    Cybersecurity Awareness & Threat Analysis
+                </p>
+            </div>
+
+            <div class="pg-footer-info">
+                <span>Educational Security Project</span>
+                <span>Detect. Analyze. Defend.</span>
+            </div>
+
+        </div>
+
+    </footer>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

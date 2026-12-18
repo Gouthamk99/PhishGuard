@@ -1,75 +1,613 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>PhishGuard - Email Analyzer</title>
+{% block title %}Email Threat Analyzer{% endblock %}
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% block content %}
 
-<body class="analyzer-page">
+<!-- PAGE HEADING -->
 
-    <div class="analyzer-container">
+<section class="pg-page-heading">
 
-        <h1>PhishGuard</h1>
+    <span class="pg-eyebrow">
+        // THREAT ANALYSIS MODULE
+    </span>
 
-        <p class="analyzer-subtitle">
-            Email Threat Analysis System
-        </p>
+    <h1 class="pg-page-title">
+        Email Threat Analyzer
+    </h1>
 
-        <div class="analyzer-card">
+    <p class="pg-page-description">
+        Inspect suspicious email content, sender information
+        and URLs to identify potential phishing threats.
+    </p>
 
-            <h2>Email Analyzer</h2>
+</section>
 
-            <p class="analyzer-description">
-                Analyze email content to identify potential
-                phishing indicators and suspicious URLs.
-            </p>
-            {% if error %}
-    <div class="error-message" role="alert">
-        {{ error }}
-    </div>
-{% endif %}
 
-            <form action="/analyze" method="POST">
+<!-- ANALYZER WORKSPACE -->
 
-                <label for="email_text">
+<div class="pg-analyzer-layout">
+
+    <!-- EMAIL INPUT PANEL -->
+
+    <section class="pg-card pg-analyzer-panel">
+
+        <div class="pg-card-header">
+
+            <div class="pg-analyzer-heading">
+
+                <div class="pg-card-icon">
+
+                    <svg width="24" height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <rect x="3" y="3"
+                              width="18" height="18" rx="2"/>
+
+                        <path d="m7 8 4 4-4 4"/>
+
+                        <path d="M13 16h4"/>
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2 class="pg-card-title">
+                        Email Input
+                    </h2>
+
+                    <p class="pg-helper-text">
+                        Raw email analysis workspace
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="pg-ready-label">
+                READY
+            </span>
+
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+
+        <div class="pg-alert pg-alert-error"
+             role="alert">
+
+            <strong>Analysis failed</strong>
+
+            <p>{{ error }}</p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- EMAIL FORM -->
+
+        <form action="{{ url_for('analyze') }}"
+              method="POST"
+              class="pg-form">
+
+            <div>
+
+                <label for="email_text"
+                       class="pg-label">
+
                     Email Content
+
                 </label>
+
+                <p class="pg-helper-text pg-input-instructions"
+                   id="email-instructions">
+
+                    Paste the email body or include its raw
+                    headers for additional sender analysis.
+                    Separate headers from the message body
+                    with a blank line.
+
+                </p>
 
                 <textarea
                     id="email_text"
                     name="email_text"
-                    rows="12"
-                    placeholder="Paste your email content here..."
+                    class="pg-textarea pg-email-textarea"
+                    rows="16"
+                    maxlength="20000"
+                    spellcheck="false"
+                    autocomplete="off"
+                    aria-describedby="email-instructions"
+                    placeholder="From: support@example.com&#10;Reply-To: help@example.com&#10;Subject: Account notification&#10;&#10;Paste your email content here..."
                     required></textarea>
 
-                <p class="privacy-note">
-                    Analysis is performed locally without
-                    visiting extracted URLs.
-                </p>
+                <div class="pg-input-meta">
 
-                <button type="submit" class="analyze-button">
-                    Analyze Email
-                </button>
+                    <span>PLAIN TEXT INPUT</span>
 
-            </form>
+                    <span>MAX: 20,000 CHARACTERS</span>
 
-            <a href="/" class="dashboard-link">
-                Back to Dashboard
-            </a>
+                </div>
+
+            </div>
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button type="submit"
+                    class="pg-btn pg-btn-primary pg-btn-full pg-scan-button">
+
+                <svg width="20" height="20"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M4 7V4h3"/>
+
+                    <path d="M17 4h3v3"/>
+
+                    <path d="M20 17v3h-3"/>
+
+                    <path d="M7 20H4v-3"/>
+
+                    <path d="M4 12h16"/>
+
+                </svg>
+
+                Initiate Threat Scan
+
+            </button>
+
+        </form>
+
+
+        <!-- PRIVACY INFORMATION -->
+
+        <div class="pg-analyzer-privacy">
+
+            <svg width="18" height="18"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="3" y="11"
+                      width="18" height="11" rx="2"/>
+
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+
+            </svg>
+
+            <p>
+                Analysis does not visit extracted URLs.
+                Avoid submitting passwords or sensitive
+                personal information.
+            </p>
 
         </div>
 
-        <p class="analyzer-footer">
-            PhishGuard | Cybersecurity Awareness &amp; Threat Detection
-        </p>
+    </section>
 
-    </div>
 
-</body>
-</html>
+    <!-- RIGHT SIDEBAR -->
+
+    <aside class="pg-analyzer-sidebar">
+
+        <!-- DETECTION CAPABILITIES -->
+
+        <section class="pg-card">
+
+            <span class="pg-eyebrow">
+                // ENGINE CAPABILITIES
+            </span>
+
+            <h2 class="pg-card-title">
+                Detection Engine
+            </h2>
+
+            <ul class="pg-detection-list">
+
+                {% for capability in [
+                    "Urgency detection",
+                    "Credential requests",
+                    "Suspicious URL inspection",
+                    "Email header extraction",
+                    "Reply-To mismatch detection",
+                    "Suspicious sender domains",
+                    "Brand impersonation",
+                    "Typosquatting detection"
+                ] %}
+
+                <li>
+
+                    <svg width="17" height="17"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+
+                        <path d="m8 12 3 3 5-6"/>
+
+                    </svg>
+
+                    <span>{{ capability }}</span>
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </section>
+
+
+        <!-- RISK CLASSIFICATION -->
+
+        <section class="pg-card">
+
+            <h2 class="pg-card-title">
+                Risk Classification
+            </h2>
+
+            <div class="pg-risk-guide">
+
+                <div class="pg-risk-guide-row">
+
+                    <span class="pg-risk-low">
+                        Low Risk
+                    </span>
+
+                    <span class="pg-mono">
+                        0–29
+                    </span>
+
+                </div>
+
+                <div class="pg-risk-guide-row">
+
+                    <span class="pg-risk-medium">
+                        Medium Risk
+                    </span>
+
+                    <span class="pg-mono">
+                        30–59
+                    </span>
+
+                </div>
+
+                <div class="pg-risk-guide-row">
+
+                    <span class="pg-risk-high">
+                        High Risk
+                    </span>
+
+                    <span class="pg-mono">
+                        60–100
+                    </span>
+
+                </div>
+
+            </div>
+
+            <p class="pg-helper-text">
+
+                Scores are heuristic indicators,
+                not probabilities of phishing.
+
+            </p>
+
+        </section>
+
+
+        <!-- ANALYSIS LIMITATIONS -->
+
+        <section class="pg-card">
+
+            <h2 class="pg-card-title">
+                Security Notice
+            </h2>
+
+            <p class="pg-card-description">
+
+                Header inspection does not authenticate
+                the sender or verify SPF, DKIM or DMARC.
+                Always independently verify suspicious
+                communications.
+
+            </p>
+
+        </section>
+
+    </aside>
+
+</div>
+
+
+<!-- BACK NAVIGATION -->
+
+<div class="pg-analyzer-bottom">
+
+    <a href="{{ url_for('home') }}"
+       class="pg-btn pg-btn-secondary">
+
+        <span aria-hidden="true">←</span>
+
+        Back to Dashboard
+
+    </a>
+
+</div>
+
+{% endblock %}
+
+/* ==================================================
+   19. EMAIL THREAT ANALYZER
+   ================================================== */
+
+.pg-analyzer-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr)
+                           minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.pg-analyzer-panel {
+    padding: 28px;
+    gap: 24px;
+}
+
+.pg-analyzer-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.pg-analyzer-heading .pg-card-icon {
+    flex-shrink: 0;
+}
+
+.pg-analyzer-heading .pg-helper-text {
+    margin-top: 4px;
+}
+
+.pg-ready-label {
+    padding: 5px 10px;
+
+    background: var(--pg-primary-soft);
+    color: var(--pg-primary-hover);
+
+    border: 1px solid var(--pg-border);
+    border-radius: var(--pg-radius-sm);
+
+    font-family: var(--pg-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* EMAIL INPUT */
+
+.pg-input-instructions {
+    margin-bottom: 14px;
+    line-height: 1.7;
+}
+
+.pg-email-textarea {
+    min-height: 380px;
+    padding: 20px;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    tab-size: 4;
+}
+
+.pg-input-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 10px;
+
+    font-family: var(--pg-mono);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+
+    color: var(--pg-muted);
+}
+
+.pg-scan-button {
+    min-height: 52px;
+    font-size: 15px;
+}
+
+
+/* PRIVACY INFORMATION */
+
+.pg-analyzer-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px;
+
+    background: var(--pg-primary-soft);
+    border: 1px solid var(--pg-border);
+    border-radius: var(--pg-radius);
+}
+
+.pg-analyzer-privacy svg {
+    color: var(--pg-primary-hover);
+    margin-top: 3px;
+}
+
+.pg-analyzer-privacy p {
+    color: var(--pg-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ANALYZER SIDEBAR */
+
+.pg-analyzer-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.pg-analyzer-sidebar .pg-eyebrow {
+    margin-bottom: 0;
+}
+
+.pg-detection-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pg-detection-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--pg-muted);
+    font-size: 13px;
+}
+
+.pg-detection-list svg {
+    color: var(--pg-primary-hover);
+}
+
+
+/* RISK CLASSIFICATION GUIDE */
+
+.pg-risk-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pg-risk-guide-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 12px 14px;
+
+    background: var(--pg-bg);
+    border: 1px solid var(--pg-border);
+    border-radius: var(--pg-radius-sm);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pg-risk-guide-row .pg-mono {
+    color: var(--pg-muted);
+    font-size: 12px;
+}
+
+.pg-analyzer-bottom {
+    margin-top: 28px;
+}
+
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 1000px) {
+
+    .pg-analyzer-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pg-analyzer-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pg-analyzer-sidebar > :first-child {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .pg-analyzer-panel {
+        padding: 20px;
+    }
+
+    .pg-analyzer-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pg-email-textarea {
+        min-height: 280px;
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .pg-analyzer-heading {
+        gap: 10px;
+    }
+
+    .pg-analyzer-heading .pg-card-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .pg-analyzer-panel {
+        padding: 16px;
+    }
+
+    .pg-ready-label {
+        display: none;
+    }
+
+    .pg-analyzer-bottom .pg-btn {
+        width: 100%;
+    }
+
+}

@@ -1,180 +1,537 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>PhishGuard - Analysis Result</title>
+{% extends "base.html" %}
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% block title %}Threat Analysis Report{% endblock %}
 
-<body class="result-page">
+{% block content %}
 
-    <div class="report-container">
+{% set risk_class = "high" if result.risk_level in
+    ["High", "High Risk"] else "medium" if result.risk_level in
+    ["Medium", "Medium Risk"] else "low" %}
 
-        <h1>Email Analysis Report</h1>
+{% set score = result.risk_score | int %}
+{% set domain_flags = result.sender_domain_flags | default([]) %}
+{% set impersonation = result.impersonation_flags | default([]) %}
+{% set mismatch = result.reply_to_mismatch | default(false) %}
 
-        <!-- Risk Summary -->
+{% set header_count = (domain_flags | length)
+    + (impersonation | length) + (1 if mismatch else 0) %}
 
-        <div class="risk-summary">
 
-            {% if result.risk_level in ["High", "High Risk"] %}
+<!-- PAGE HEADING -->
 
-                <h2 class="high-risk">
-                    Risk Score: {{ result.risk_score }}
-                </h2>
+<section class="pg-page-heading">
 
-                <h2 class="high-risk">
-                    Risk Level: {{ result.risk_level }}
-                </h2>
+    <span class="pg-eyebrow">
+        // THREAT ANALYSIS REPORT
+    </span>
 
-            {% elif result.risk_level in ["Medium", "Medium Risk"] %}
+    <h1 class="pg-page-title">
+        Email Analysis Report
+    </h1>
 
-                <h2 class="medium-risk">
-                    Risk Score: {{ result.risk_score }}
-                </h2>
+    <p class="pg-page-description">
+        Review the detected phishing indicators,
+        sender intelligence and security recommendations.
+    </p>
 
-                <h2 class="medium-risk">
-                    Risk Level: {{ result.risk_level }}
-                </h2>
+</section>
+
+
+<!-- RISK ASSESSMENT -->
+
+<section class="pg-card pg-result-summary pg-result-{{ risk_class }}">
+
+    <div class="pg-score-gauge">
+
+        <svg viewBox="0 0 160 160"
+             role="img"
+             aria-label="Risk Score: {{ score }} out of 100">
+
+            <circle class="pg-gauge-track"
+                    cx="80" cy="80" r="65"/>
+
+            <circle class="pg-gauge-progress"
+                    cx="80" cy="80" r="65"
+                    pathLength="100"
+                    stroke-dasharray="{{ score }} 100"
+                    transform="rotate(-90 80 80)"/>
+
+            <text x="80" y="80"
+                  class="pg-gauge-number">
+                {{ score }}
+            </text>
+
+            <text x="80" y="102"
+                  class="pg-gauge-label">
+                OUT OF 100
+            </text>
+
+        </svg>
+
+    </div>
+
+    <div class="pg-result-overview">
+
+        <span class="pg-eyebrow">
+            // RISK ASSESSMENT
+        </span>
+
+        <h2 class="pg-result-risk-title">
+            {{ result.risk_level }}
+        </h2>
+
+        <p class="pg-mono">
+            Risk Score: {{ score }}/100
+        </p>
+
+        <p class="pg-card-description">
+
+            {% if risk_class == "high" %}
+
+                Significant phishing indicators detected.
+                Exercise caution and verify the sender
+                independently.
+
+            {% elif risk_class == "medium" %}
+
+                Potentially suspicious indicators detected.
+                Additional verification is recommended.
 
             {% else %}
 
-                <h2 class="low-risk">
-                    Risk Score: {{ result.risk_score }}
-                </h2>
-
-                <h2 class="low-risk">
-                    Risk Level: {{ result.risk_level }}
-                </h2>
+                Few or no phishing indicators detected.
+                This does not guarantee email safety.
 
             {% endif %}
 
-        </div>
-
-        <!-- Urgency Keywords -->
-
-        <div class="indicator-card">
-
-            <h3>
-                Urgency Keywords
-                ({{ result.urgency | length }})
-            </h3>
-
-            <ul>
-                {% for word in result.urgency %}
-                    <li>{{ word }}</li>
-                {% else %}
-                    <li>No urgency keywords detected</li>
-                {% endfor %}
-            </ul>
-
-        </div>
-
-        <!-- Credential Keywords -->
-
-        <div class="indicator-card">
-
-            <h3>
-                Credential Keywords
-                ({{ result.credentials | length }})
-            </h3>
-
-            <ul>
-                {% for word in result.credentials %}
-                    <li>{{ word }}</li>
-                {% else %}
-                    <li>No credential keywords detected</li>
-                {% endfor %}
-            </ul>
-
-        </div>
-
-        <!-- Extracted URLs -->
-
-        <div class="indicator-card">
-
-            <h3>
-                All Extracted URLs
-                ({{ result.urls | length }})
-            </h3>
-
-            <ul>
-                {% for url in result.urls %}
-                    <li>{{ url }}</li>
-                {% else %}
-                    <li>No URLs detected</li>
-                {% endfor %}
-            </ul>
-
-        </div>
-
-        <!-- Suspicious URLs -->
-
-        <div class="indicator-card">
-
-            <h3>
-                Suspicious URLs
-                ({{ result.suspicious_urls | length }})
-            </h3>
-
-            <ul>
-                {% for url in result.suspicious_urls %}
-                    <li>{{ url }}</li>
-                {% else %}
-                    <li>No suspicious URLs detected</li>
-                {% endfor %}
-            </ul>
-
-        </div>
-
-        <!-- Disclaimer -->
-
-        <p>
-            This report identifies potential phishing indicators.
-            A low risk score does not guarantee email safety.
         </p>
 
-        <!-- PDF Download -->
+        <div class="pg-score-track">
 
-        <div class="report-download">
+            <div class="pg-score-fill"
+                 style="width: {{ score }}%">
 
-            <form method="POST"
-                  action="{{ url_for('download_report') }}">
-
-                <input type="hidden"
-                       name="report_token"
-                       value="{{ report_token }}">
-
-                <button type="submit"
-                        class="download-report-btn">
-
-                    Download PDF Report
-
-                </button>
-
-            </form>
+            </div>
 
         </div>
 
-        <!-- Navigation Buttons -->
-
-        <div class="report-actions">
-
-            <a href="{{ url_for('analyze') }}"
-               class="primary-button">
-                Analyze Another Email
-            </a>
-
-            <a href="{{ url_for('home') }}"
-               class="secondary-button">
-                Back to Dashboard
-            </a>
-
+        <div class="pg-score-labels">
+            <span>LOW</span>
+            <span>MEDIUM</span>
+            <span>HIGH</span>
         </div>
 
     </div>
 
-</body>
-</html>
+</section>
+
+
+<!-- DETECTION STATISTICS -->
+
+<section class="pg-result-stats">
+
+    {% for label, count in [
+        ("Urgency Indicators", result.urgency | length),
+        ("Credential Indicators", result.credentials | length),
+        ("Suspicious URLs", result.suspicious_urls | length),
+        ("Header Findings", header_count)
+    ] %}
+
+    <article class="pg-card pg-stat-card">
+
+        <span class="pg-stat-label">
+            {{ label }}
+        </span>
+
+        <strong class="pg-stat-number
+                       {{ 'pg-stat-warning' if count else 'pg-stat-zero' }}">
+            {{ count }}
+        </strong>
+
+        <span class="pg-helper-text">
+            {{ "Detected" if count else "None detected" }}
+        </span>
+
+    </article>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- SENDER INTELLIGENCE -->
+
+<section class="pg-card pg-result-section">
+
+    <span class="pg-eyebrow">
+        // HEADER INTELLIGENCE
+    </span>
+
+    <h2 class="pg-card-title">
+        Sender Intelligence
+    </h2>
+
+    <div class="pg-sender-grid">
+
+        {% for label, value in [
+            ("Sender Address", result.sender | default("")),
+            ("Sender Domain", result.sender_domain | default("")),
+            ("Reply-To Address", result.reply_to | default("")),
+            ("Reply-To Domain", result.reply_to_domain | default(""))
+        ] %}
+
+        <div class="pg-sender-field">
+
+            <span>{{ label }}</span>
+
+            <strong>
+                {{ value or "Not available" }}
+            </strong>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <h3 class="pg-findings-heading">
+        Header Security Findings
+    </h3>
+
+    <div class="pg-findings-list">
+
+        {% if mismatch %}
+
+            <div class="pg-finding pg-finding-danger">
+                <span aria-hidden="true">[!]</span>
+                Reply-To domain mismatch detected
+            </div>
+
+        {% elif result.sender_domain and result.reply_to_domain %}
+
+            <div class="pg-finding pg-finding-neutral">
+                <span aria-hidden="true">[i]</span>
+                Sender and Reply-To domains match
+            </div>
+
+        {% else %}
+
+            <div class="pg-finding pg-finding-neutral">
+                <span aria-hidden="true">[i]</span>
+                Insufficient information for Reply-To comparison
+            </div>
+
+        {% endif %}
+
+
+        {% for flag in domain_flags %}
+
+            <div class="pg-finding pg-finding-warning">
+                <span aria-hidden="true">[!]</span>
+                {{ flag }}
+            </div>
+
+        {% endfor %}
+
+
+        {% for flag in impersonation %}
+
+            <div class="pg-finding pg-finding-danger">
+                <span aria-hidden="true">[!]</span>
+                {{ flag }}
+            </div>
+
+        {% endfor %}
+
+
+        {% if not domain_flags and not impersonation %}
+
+            <div class="pg-finding pg-finding-neutral">
+
+                <span aria-hidden="true">[i]</span>
+
+                {% if result.sender_domain %}
+                    No suspicious sender domain patterns detected
+                {% else %}
+                    Sender domain analysis unavailable
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <p class="pg-helper-text">
+        Header findings are heuristic indicators.
+        Sender authenticity, SPF, DKIM and DMARC
+        have not been verified.
+    </p>
+
+</section>
+
+
+<!-- CONTENT ANALYSIS -->
+
+<div class="pg-result-grid">
+
+    <section class="pg-card pg-result-section">
+
+        <span class="pg-eyebrow">
+            // CONTENT ANALYSIS
+        </span>
+
+        <h2 class="pg-card-title">
+            Urgency Keywords ({{ result.urgency | length }})
+        </h2>
+
+        <div class="pg-findings-list">
+
+            {% for word in result.urgency %}
+
+                <div class="pg-finding pg-finding-warning">
+                    <span aria-hidden="true">[!]</span>
+                    {{ word }}
+                </div>
+
+            {% else %}
+
+                <p class="pg-empty-state">
+                    No urgency keywords detected
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <section class="pg-card pg-result-section">
+
+        <span class="pg-eyebrow">
+            // CREDENTIAL ANALYSIS
+        </span>
+
+        <h2 class="pg-card-title">
+            Credential Keywords
+            ({{ result.credentials | length }})
+        </h2>
+
+        <div class="pg-findings-list">
+
+            {% for word in result.credentials %}
+
+                <div class="pg-finding pg-finding-danger">
+                    <span aria-hidden="true">[!]</span>
+                    {{ word }}
+                </div>
+
+            {% else %}
+
+                <p class="pg-empty-state">
+                    No credential keywords detected
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- URL ANALYSIS -->
+
+<div class="pg-result-grid">
+
+    <section class="pg-card pg-result-section">
+
+        <span class="pg-eyebrow">
+            // URL EXTRACTION
+        </span>
+
+        <h2 class="pg-card-title">
+            All Extracted URLs ({{ result.urls | length }})
+        </h2>
+
+        <div class="pg-findings-list">
+
+            {% for url in result.urls %}
+
+                <div class="pg-url-item">
+                    {{ url }}
+                </div>
+
+            {% else %}
+
+                <p class="pg-empty-state">
+                    No URLs detected
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <section class="pg-card pg-result-section">
+
+        <span class="pg-eyebrow">
+            // THREAT DETECTION
+        </span>
+
+        <h2 class="pg-card-title">
+            Suspicious URLs
+            ({{ result.suspicious_urls | length }})
+        </h2>
+
+        <div class="pg-findings-list">
+
+            {% for url in result.suspicious_urls %}
+
+                <div class="pg-url-item pg-url-danger">
+                    {{ url }}
+                </div>
+
+            {% else %}
+
+                <p class="pg-empty-state">
+                    No suspicious URLs detected
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- SECURITY RECOMMENDATIONS -->
+
+<section class="pg-card pg-result-section">
+
+    <span class="pg-eyebrow">
+        // DEFENSIVE ACTIONS
+    </span>
+
+    <h2 class="pg-card-title">
+        Security Recommendations
+    </h2>
+
+    <ul class="pg-recommendation-list">
+
+        {% for recommendation in [
+            "Verify the sender through an independent channel.",
+            "Avoid clicking suspicious or unknown links.",
+            "Never share passwords or sensitive credentials.",
+            "Report suspected phishing emails.",
+            "Use multi-factor authentication."
+        ] %}
+
+        <li>
+            <span aria-hidden="true">[+]</span>
+            {{ recommendation }}
+        </li>
+
+        {% endfor %}
+
+    </ul>
+
+</section>
+
+
+<!-- REPORT ACTIONS -->
+
+<section class="pg-card pg-result-section">
+
+    <span class="pg-eyebrow">
+        // REPORT EXPORT
+    </span>
+
+    <h2 class="pg-card-title">
+        Export Analysis Report
+    </h2>
+
+    <p class="pg-card-description">
+        Download a PDF containing the risk assessment
+        and supported detection findings.
+    </p>
+
+    <div class="pg-result-actions">
+
+        <form method="POST"
+              action="{{ url_for('download_report') }}">
+
+            <input type="hidden"
+                   name="report_token"
+                   value="{{ report_token }}">
+
+            <button type="submit"
+                    class="pg-btn pg-btn-primary">
+
+                <svg width="20" height="20"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 3v12"/>
+                    <path d="m7 10 5 5 5-5"/>
+                    <path d="M4 17v4h16v-4"/>
+
+                </svg>
+
+                Download PDF Report
+
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('analyze') }}"
+           class="pg-btn pg-btn-secondary">
+
+            Analyze Another Email
+
+        </a>
+
+        <a href="{{ url_for('home') }}"
+           class="pg-btn pg-btn-secondary">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- DISCLAIMER -->
+
+<section class="pg-disclaimer">
+
+    <div>
+
+        <h3>Security Notice</h3>
+
+        <p>
+            This report identifies potential phishing indicators.
+            A low risk score does not guarantee email safety.
+            Risk scores are heuristic assessments, not
+            probabilities of phishing.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
