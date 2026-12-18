@@ -1,6 +1,6 @@
 import re
 import ipaddress
-from urllib.parse import urlparse
+from urllib.parse import urlparse, unquote
 from email import policy
 from email.parser import Parser
 from difflib import SequenceMatcher
@@ -357,7 +357,227 @@ def extract_urls(email_text):
 
     return urls
 
+
+def normalize_url_hostname(hostname):
+
+    if not hostname:
+        return ""
+
+    hostname = hostname.lower().rstrip(".")
+
+    # Handle IPv4 and IPv6 addresses.
+    try:
+        return str(ipaddress.ip_address(hostname))
+    except ValueError:
+        pass
+
+    # Convert internationalized domains to ASCII.
+    hostname = hostname.encode("idna").decode("ascii")
+
+    if len(hostname) > 253:
+        raise ValueError("Hostname is too long")
+
+    for label in hostname.split("."):
+        if not re.fullmatch(
+            r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?",
+            label
+        ):
+            raise ValueError("Invalid hostname")
+
+    return hostname
+
+
+def analyze_single_url(url):
+
+    findings = []
+
+    result = {
+        "url": url,
+        "hostname": "",
+        "scheme": "",
+        "port": None,
+        "findings": findings,
+        "is_suspicious": False
+    }
+
+    shorteners = {
+        "bit.ly",
+        "tinyurl.com",
+        "t.co",
+        "is.gd",
+        "ow.ly",
+        "cutt.ly"
+    }
+
+    suspicious_keywords = [
+        "verify",
+        "password",
+        "security",
+        "confirm",
+        "login",
+        "update",
+        "account",
+        "banking"
+    ]
+
+    # 1. Parse and validate URL structure.
+    try:
+        parsed = urlparse(url)
+
+        if parsed.scheme.lower() not in ("http", "https"):
+            raise ValueError("Unsupported URL scheme")
+
+        if not parsed.hostname:
+            raise ValueError("Missing hostname")
+
+        hostname = normalize_url_hostname(
+            parsed.hostname
+        )
+
+        port = parsed.port
+
+        result["hostname"] = hostname
+        result["scheme"] = parsed.scheme.lower()
+        result["port"] = port
+
+    except (ValueError, UnicodeError):
+        findings.append("Malformed or invalid URL")
+        result["is_suspicious"] = True
+        return result
+
+    # 2. Excessive URL length.
+    if len(url) > 100:
+        findings.append("Excessive URL length")
+
+    # 3. Unencrypted HTTP connection.
+    if parsed.scheme.lower() == "http":
+        findings.append("Unencrypted HTTP connection")
+
+    # 4. IP-based destination.
+    try:
+        ipaddress.ip_address(hostname)
+        findings.append("IP-based URL destination")
+    except ValueError:
+        pass
+
+    # 5. URL shortening services.
+    if any(
+        hostname == domain
+        or hostname.endswith("." + domain)
+        for domain in shorteners
+    ):
+        findings.append("URL shortening service detected")
+
+    # 6. Suspicious keywords.
+    decoded_url = unquote(url).lower()
+
+    matched_keywords = [
+        keyword
+        for keyword in suspicious_keywords
+        if keyword in decoded_url
+    ]
+
+    if matched_keywords:
+        findings.append(
+            "Suspicious URL keywords: "
+            + ", ".join(matched_keywords)
+        )
+
+    # 7. Embedded user information.
+    if (
+        parsed.username is not None
+        or parsed.password is not None
+    ):
+        findings.append(
+            "Potentially deceptive URL user information"
+        )
+
+    # 8. Unusual destination ports.
+    default_port = (
+        443 if parsed.scheme.lower() == "https"
+        else 80
+    )
+
+    if port is not None and port != default_port:
+        findings.append(
+            f"Non-standard destination port: {port}"
+        )
+
+    # 9. Internationalized domain indicators.
+    if any(
+        label.startswith("xn--")
+        for label in hostname.split(".")
+    ):
+        findings.append(
+            "Punycode URL hostname detected"
+        )
+
+    # 10. Brand impersonation and typosquatting.
+    impersonation_flags = detect_domain_impersonation(
+        hostname
+    )
+
+    findings.extend(impersonation_flags)
+
+    # 11. Encoded characters in the authority.
+    if "%" in parsed.netloc:
+        findings.append(
+            "Encoded characters in URL authority"
+        )
+
+    # 12. Potential double encoding.
+    if re.search(r"%25[0-9a-fA-F]{2}", url):
+        findings.append(
+            "Potential double URL encoding"
+        )
+
+    # 13. Encoded control characters.
+    if re.search(
+        r"%(?:0[0-9a-fA-F]|1[0-9a-fA-F]|7[fF])",
+        url
+    ):
+        findings.append(
+            "Encoded control characters detected"
+        )
+
+    # 14. Ambiguous URL separators.
+    if "\\" in url:
+        findings.append(
+            "Ambiguous backslash in URL"
+        )
+
+    result["is_suspicious"] = bool(findings)
+
+    return result
+
+
+def analyze_urls(urls):
+
+    results = []
+    seen = set()
+
+    for url in urls:
+
+        if url in seen:
+            continue
+
+        seen.add(url)
+
+        results.append(
+            analyze_single_url(url)
+        )
+
+    return results
+
+
 def inspect_urls(urls):
+
+    return [
+        result["url"]
+        for result in analyze_urls(urls)
+        if result["is_suspicious"]
+    ]
+
     suspicious_urls=[]
 
     shorteners=[
@@ -523,7 +743,13 @@ def analyze_email(email_text):
 
     urls = extract_urls(email_text)
 
-    suspicious_urls = inspect_urls(urls)
+    url_analysis = analyze_urls(urls)
+
+    suspicious_urls = [
+        item["url"]
+        for item in url_analysis
+        if item["is_suspicious"]
+    ]
 
     # Email header extraction
     headers = extract_email_headers(email_text)
@@ -571,6 +797,7 @@ def analyze_email(email_text):
         "credentials": credentials,
         "urls": urls,
         "suspicious_urls": suspicious_urls,
+        "url_analysis": url_analysis,
         "headers": headers,
         "sender": sender,
         "reply_to": reply_to,

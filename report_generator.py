@@ -196,11 +196,33 @@ def generate_pdf_report(result):
 
     # Detailed findings
 
+    # Prepare detailed URL findings.
+    url_details = []
+
+    url_findings = result.get("url_findings", [])
+
+    for index, url in enumerate(
+        result["suspicious_urls"]
+    ):
+
+        url_details.append(
+            f"URL {index + 1}: {url}"
+        )
+
+        if index < len(url_findings):
+
+            for finding in url_findings[index]:
+
+                url_details.append(
+                    f"Indicator: {finding}"
+                )
+
     sections = [
         ("3. Urgency Indicators", result["urgency"]),
         ("4. Credential Indicators", result["credentials"]),
-        ("5. Suspicious URLs", result["suspicious_urls"])
+        ("5. Suspicious URLs", url_details)
     ]
+
 
     for heading, findings in sections:
 

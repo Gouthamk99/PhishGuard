@@ -109,7 +109,7 @@
 
         <div class="pg-score-track">
 
-            <div class="pg-score-fill"
+           <div class="pg-score-fill"
                  style="width: {{ score }}%">
 
             </div>
@@ -391,19 +391,33 @@
 
         <div class="pg-findings-list">
 
-            {% for url in result.suspicious_urls %}
+{% for item in result.url_analysis
+   if item.is_suspicious %}
 
-                <div class="pg-url-item pg-url-danger">
-                    {{ url }}
-                </div>
+    <div class="pg-url-item pg-url-danger">
 
-            {% else %}
+        <strong>{{ item.url }}</strong>
 
-                <p class="pg-empty-state">
-                    No suspicious URLs detected
-                </p>
+        <p class="pg-helper-text">
+            Destination:
+            {{ item.hostname or "Invalid hostname" }}
+        </p>
 
+        <ul>
+            {% for finding in item.findings %}
+                <li>{{ finding }}</li>
             {% endfor %}
+        </ul>
+
+    </div>
+
+{% else %}
+
+    <p class="pg-empty-state">
+        No suspicious URLs detected
+    </p>
+
+{% endfor %}
 
         </div>
 

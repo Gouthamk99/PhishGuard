@@ -106,6 +106,11 @@ def analyze():
             "credentials": result["credentials"],
             "urls": result["urls"],
             "suspicious_urls": result["suspicious_urls"],
+                        "url_findings": [
+                item["findings"]
+                for item in result["url_analysis"]
+                if item["is_suspicious"]
+            ],
             "risk_score": result["risk_score"],
             "risk_level": result["risk_level"],
             "reply_to_mismatch": result["reply_to_mismatch"],
