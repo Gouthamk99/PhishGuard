@@ -571,81 +571,11 @@ def analyze_urls(urls):
 
 
 def inspect_urls(urls):
-
     return [
         result["url"]
         for result in analyze_urls(urls)
         if result["is_suspicious"]
     ]
-
-    suspicious_urls=[]
-
-    shorteners=[
-        "bit.ly",
-        "tinyurl.com",
-        "t.co",
-        "is.gd",
-        "ow.ly",
-        "cutt.ly"
-    ]
-
-    suspicious_keywords = [
-    "verify",
-    "password",
-    "security",
-    "confirm",
-    "login",
-    "update",
-    "account",
-    "banking"
-   ]
-
-    for url in urls:
-
-        try:
-            parsed = urlparse(url)
-
-            if not parsed.hostname:
-                raise ValueError("Missing hostname")
-
-            port = parsed.port
-
-        except ValueError:
-            if url not in suspicious_urls:
-                suspicious_urls.append(url)
-
-            continue
-
-        if len(url)>100:
-            if url not in suspicious_urls:
-                suspicious_urls.append(url)
-
-        if parsed.scheme == "http":
-            if url not in suspicious_urls:
-                suspicious_urls.append(url)
-
-        try:
-            ipaddress.ip_address(parsed.hostname)
-
-            if url not in suspicious_urls:
-                suspicious_urls.append(url)
-
-        except ValueError:
-            pass
-
-        #url
-        if parsed.hostname in shorteners:
-            if url not in suspicious_urls:
-                suspicious_urls.append(url)
-
-        #sus key det
-        for keyword in suspicious_keywords:
-            if keyword in url.lower():
-                if url not in suspicious_urls:
-                    suspicious_urls.append(url)
-                break
-            
-    return suspicious_urls   
 
 def calculate_risk_score(
     urgency,
@@ -732,8 +662,11 @@ def detect_credentials(cleaned_text):
 
     return detected_credentials
 
-def analyze_email(email_text):
-
+def analyze_email(
+    email_text,
+    extra_urls=None,
+    parsed_headers=None
+):
     # Existing email analysis
     cleaned_text = process_email(email_text)
 
@@ -742,6 +675,9 @@ def analyze_email(email_text):
     credentials = detect_credentials(cleaned_text)
 
     urls = extract_urls(email_text)
+
+    if extra_urls:
+        urls = list(dict.fromkeys(urls + extra_urls))
 
     url_analysis = analyze_urls(urls)
 
@@ -752,7 +688,10 @@ def analyze_email(email_text):
     ]
 
     # Email header extraction
-    headers = extract_email_headers(email_text)
+    if parsed_headers is None:
+        headers = extract_email_headers(email_text)
+    else:
+        headers = parsed_headers
 
     # Sender and Reply-To extraction
     sender = extract_email_address(

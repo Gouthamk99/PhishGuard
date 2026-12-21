@@ -177,6 +177,41 @@
         </form>
 
 
+        <!-- EML FILE UPLOAD -->
+
+        <hr style="margin: 24px 0; opacity: 0.2;">
+
+        <form action="{{ url_for('analyze') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              class="pg-form">
+
+            <label for="email_file" class="pg-label">
+                Upload Email File
+            </label>
+
+            <p class="pg-helper-text">
+                Upload an .eml file to inspect its headers,
+                message body and embedded URLs.
+                Maximum file size: 1 MB.
+            </p>
+
+            <input type="file"
+                   id="email_file"
+                   name="email_file"
+                   accept=".eml"
+                   class="pg-textarea"
+                   required>
+
+            <button type="submit"
+                    class="pg-btn pg-btn-primary pg-btn-full">
+                Analyze EML File
+            </button>
+
+        </form>
+
+
+
         <!-- PRIVACY INFORMATION -->
 
         <div class="pg-analyzer-privacy">

@@ -1,3 +1,8 @@
+from eml_parser import (
+    parse_eml,
+    EMLParseError,
+    MAX_EML_SIZE
+)
 import os
 import secrets
 
@@ -19,6 +24,8 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 256 * 1024
 
 MAX_EMAIL_LENGTH = 20000
+
+MAX_UPLOAD_REQUEST_SIZE = MAX_EML_SIZE + (64 * 1024)
 
 app.config["SECRET_KEY"] = (
     os.environ.get("PHISHGUARD_SECRET_KEY")
@@ -70,32 +77,98 @@ def training():
 # Email Analysis Route
 
 @app.route("/analyze", methods=["GET", "POST"])
+
 def analyze():
 
     if request.method == "POST":
 
-        email_text = request.form.get("email_text", "")
-        email_text = email_text.strip()
+        if request.mimetype == "multipart/form-data":
+            request.max_content_length = MAX_UPLOAD_REQUEST_SIZE
 
-        # Validate empty input
+        email_text = request.form.get(
+            "email_text", ""
+        ).strip()
 
-        if not email_text:
+        uploaded_files = request.files.getlist(
+            "email_file"
+        )
+
+        def analysis_error(message):
             return render_template(
                 "analyze.html",
-                error="Email content cannot be empty."
+                error=message
             ), 400
 
-        # Validate email length
+        if len(uploaded_files) > 1:
+            return analysis_error(
+                "Upload only one email file."
+            )
 
-        if len(email_text) > MAX_EMAIL_LENGTH:
-            return render_template(
-                "analyze.html",
-                error="Email exceeds the maximum allowed length."
-            ), 400
+        if uploaded_files and email_text:
+            return analysis_error(
+                "Provide either email text or an EML file."
+            )
 
-        # Analyze email
+        if uploaded_files:
 
-        result = analyze_email(email_text)
+            uploaded_file = uploaded_files[0]
+
+            if not uploaded_file.filename:
+                return analysis_error(
+                    "Please select an EML file."
+                )
+
+            try:
+
+                file_data = uploaded_file.stream.read(
+                    MAX_EML_SIZE + 1
+                )
+
+                parsed_email = parse_eml(
+                    uploaded_file.filename,
+                    file_data
+                )
+
+            except EMLParseError as exc:
+                return analysis_error(str(exc))
+
+            headers = parsed_email["headers"]
+
+            email_text = "\n".join(
+                part for part in (
+                    headers.get("subject", ""),
+                    parsed_email["plain_text"],
+                    parsed_email["html_visible_text"]
+                )
+                if part
+            ).strip()
+
+            if len(email_text) > MAX_EMAIL_LENGTH:
+                return analysis_error(
+                    "Email exceeds the maximum allowed length."
+                )
+
+            result = analyze_email(
+                email_text,
+                extra_urls=parsed_email["html_urls"],
+                parsed_headers=headers
+            )
+
+        else:
+
+            if not email_text:
+                return analysis_error(
+                    "Email content cannot be empty."
+                )
+
+            if len(email_text) > MAX_EMAIL_LENGTH:
+                return analysis_error(
+                    "Email exceeds the maximum allowed length."
+                )
+
+            result = analyze_email(email_text)
+
+
 
         # Generate signed report token
 
@@ -106,7 +179,7 @@ def analyze():
             "credentials": result["credentials"],
             "urls": result["urls"],
             "suspicious_urls": result["suspicious_urls"],
-                        "url_findings": [
+            "url_findings": [
                 item["findings"]
                 for item in result["url_analysis"]
                 if item["is_suspicious"]
@@ -121,6 +194,11 @@ def analyze():
         }
 
         report_token = report_serializer.dumps(report_data)
+        if len(report_token.encode("utf-8")) > 128 * 1024:
+            return render_template(
+                "analyze.html",
+                error="Email analysis report exceeds the allowed size."
+            ), 400
 
 
         # Generate response

@@ -220,7 +220,7 @@ class TestReportRoutes(unittest.TestCase):
             "credentials": self.result["credentials"],
             "urls": self.result["urls"],
             "suspicious_urls": self.result["suspicious_urls"],
-             "url_findings": [
+            "url_findings": [
                 item["findings"]
                 for item in self.result["url_analysis"]
                 if item["is_suspicious"]
