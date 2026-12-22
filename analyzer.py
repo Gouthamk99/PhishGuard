@@ -577,35 +577,63 @@ def inspect_urls(urls):
         if result["is_suspicious"]
     ]
 
+
+def calculate_attachment_risk(attachments=None):
+    """Calculate the attachment contribution to email risk."""
+
+    if not attachments:
+        return 0
+
+    scores = []
+
+    for attachment in attachments:
+
+        score = attachment.get("risk_score", 0)
+
+        if type(score) is int:
+
+            scores.append(
+                max(0, min(score, 100))
+            )
+
+    return max(scores, default=0)
+
+
+
 def calculate_risk_score(
     urgency,
     credentials,
     suspicious_urls,
     reply_to_mismatch=False,
     sender_domain_flags=None,
-    impersonation_flags=None
-):
-
+    impersonation_flags=None,
+    attachments=None
+    ):
     score = 0
 
-    # Existing detection rules
+    # Existing email content indicators.
     score += len(urgency) * 10
     score += len(credentials) * 15
     score += len(suspicious_urls) * 20
 
-    # Reply-To mismatch
+    # Existing sender indicators.
     if reply_to_mismatch:
         score += 20
 
-    # Suspicious sender domain
     if sender_domain_flags:
-        score += min(len(sender_domain_flags) * 10, 30)
+        score += min(
+            len(sender_domain_flags) * 10,
+            30
+        )
 
-    # Domain impersonation
     if impersonation_flags:
         score += 35
 
+    # New attachment risk contribution.
+    score += calculate_attachment_risk(attachments)
+
     return min(score, 100)
+
 
 def classify_risk(score):
     if score >= 60:
@@ -665,8 +693,22 @@ def detect_credentials(cleaned_text):
 def analyze_email(
     email_text,
     extra_urls=None,
-    parsed_headers=None
+    parsed_headers=None,
+    attachments=None
 ):
+    if attachments is None:
+        attachments = []
+
+    attachment_count = len(attachments)
+
+    suspicious_attachment_count = sum(
+        1 for attachment in attachments
+        if attachment["is_suspicious"]
+    )
+
+    attachment_risk_score = calculate_attachment_risk(
+        attachments
+    )
     # Existing email analysis
     cleaned_text = process_email(email_text)
 
@@ -726,7 +768,8 @@ def analyze_email(
         suspicious_urls,
         reply_to_mismatch,
         sender_domain_flags,
-        impersonation_flags
+        impersonation_flags,
+        attachments=attachments
     )
 
     risk_level = classify_risk(score)
@@ -745,6 +788,10 @@ def analyze_email(
         "reply_to_mismatch": reply_to_mismatch,
         "sender_domain_flags": sender_domain_flags,
         "impersonation_flags": impersonation_flags,
+        "attachments": attachments,
+        "attachment_count": attachment_count,
+        "suspicious_attachment_count": suspicious_attachment_count,
+        "attachment_risk_score": attachment_risk_score,
         "risk_score": score,
         "risk_level": risk_level
     }

@@ -1,3 +1,4 @@
+from attachment_analyzer import analyze_attachment
 from html_email_parser import extract_html_content
 from email import policy
 from email.parser import BytesParser
@@ -6,7 +7,7 @@ from email.parser import BytesParser
 MAX_EML_SIZE = 1024 * 1024
 MAX_BODY_LENGTH = 20000
 MAX_MIME_PARTS = 100
-
+MAX_ATTACHMENTS = 25
 
 class EMLParseError(ValueError):
     """Raised when an EML file cannot be safely processed."""
@@ -125,6 +126,7 @@ def parse_eml(filename, file_data):
 
     plain_parts = []
     html_parts = []
+    attachments = []
 
     stack = [message]
     part_count = 0
@@ -143,14 +145,33 @@ def parse_eml(filename, file_data):
             raise EMLParseError(
                 "Email contains too many MIME parts."
             )
+        # Identify attachments and attached emails.
+        filename = part.get_filename()
 
-        # Ignore attachments and attached emails.
-        if (
+        is_attachment = (
             part.get_content_disposition() == "attachment"
-            or part.get_filename()
+            or filename is not None
             or part.get_content_maintype() == "message"
-        ):
+        )
+
+        if is_attachment:
+
+            if len(attachments) >= MAX_ATTACHMENTS:
+                raise EMLParseError(
+                    "Email contains too many attachments."
+                )
+
+            attachment_result = analyze_attachment(
+                filename or "",
+                part.get_content_type()
+            )
+
+            attachments.append(attachment_result)
+
+            # Do not decode, extract or traverse
+            # the attachment contents.
             continue
+
 
         if part.is_multipart():
 
@@ -196,11 +217,18 @@ def parse_eml(filename, file_data):
             "Email contains too many embedded URLs."
         )
 
+
     return {
         "headers": headers,
         "plain_text": "\n".join(plain_parts),
         "html_text": html_text,
         "html_visible_text": html_result["text"],
         "html_urls": html_result["urls"],
-        "mime_part_count": part_count
+        "mime_part_count": part_count,
+        "attachments": attachments,
+        "attachment_count": len(attachments),
+        "suspicious_attachment_count": sum(
+            1 for attachment in attachments
+            if attachment["is_suspicious"]
+        )
     }

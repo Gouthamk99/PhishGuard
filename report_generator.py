@@ -14,6 +14,81 @@ from reportlab.platypus import (
 )
 
 
+def build_attachment_report_lines(report_data):
+    """Build attachment metadata report lines."""
+
+    attachments = report_data.get(
+        "attachment_details", []
+    )
+
+    lines = [
+        f"Total attachments: "
+        f"{report_data.get('attachment_count', 0)}",
+
+        f"Flagged attachments: "
+        f"{report_data.get('suspicious_attachment_count', 0)}",
+
+        f"Attachment risk contribution: "
+        f"{report_data.get('attachment_risk_score', 0)}/100"
+    ]
+
+    if not attachments:
+
+        lines.append(
+            "No attachment metadata available."
+        )
+
+    for index, attachment in enumerate(
+        attachments, start=1
+    ):
+
+        lines.append(
+            f"Attachment {index}"
+        )
+
+        lines.append(
+            f"Extension: "
+            f"{attachment.get('extension') or 'Unknown'}"
+        )
+
+        lines.append(
+            f"Declared MIME type: "
+            f"{attachment.get('content_type', 'Unknown')}"
+        )
+
+        lines.append(
+            f"Risk score: "
+            f"{attachment.get('risk_score', 0)}/100"
+        )
+
+        lines.append(
+            f"Risk level: "
+            f"{attachment.get('risk_level', 'Unknown')}"
+        )
+
+        findings = attachment.get("findings", [])
+
+        if findings:
+
+            for finding in findings:
+
+                lines.append(
+                    f"Indicator: {finding}"
+                )
+
+        else:
+
+            lines.append(
+                "No metadata risk indicators detected."
+            )
+
+    lines.append(
+        "Attachment analysis is metadata-based only. "
+        "File contents have not been scanned for malware."
+    )
+
+    return lines
+
 def generate_pdf_report(result):
 
     buffer = BytesIO()
@@ -322,11 +397,37 @@ def generate_pdf_report(result):
     elements.append(Spacer(1, 15))
 
 
-    # 7. Security recommendations
+    # 7. Attachment analysis
 
     elements.append(
         Paragraph(
-            "6. Security Recommendations",
+            "7. Attachment Analysis",
+            styles["Heading2"]
+        )
+    )
+
+    attachment_lines = build_attachment_report_lines(
+        result
+    )
+
+    for line in attachment_lines:
+
+        elements.append(
+            Paragraph(
+                escape(str(line)),
+                styles["Normal"]
+            )
+        )
+
+        elements.append(Spacer(1, 5))
+
+    elements.append(Spacer(1, 15))
+
+    # 8 Security recommendations
+
+    elements.append(
+        Paragraph(
+            "8. Security Recommendations",
             styles["Heading2"]
         )
     )

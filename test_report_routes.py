@@ -231,7 +231,11 @@ class TestReportRoutes(unittest.TestCase):
             "sender_domain_flags": self.result["sender_domain_flags"],
             "impersonation_flags": self.result["impersonation_flags"],
             "sender_available": bool(self.result["sender"]),
-            "reply_to_available": bool(self.result["reply_to"])
+            "reply_to_available": bool(self.result["reply_to"]),
+            "attachment_count": 0,
+            "suspicious_attachment_count": 0,
+            "attachment_risk_score": 0,
+            "attachment_details": [],
         }
 
         self.assertEqual(verified_result, expected_result)

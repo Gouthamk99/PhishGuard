@@ -479,6 +479,95 @@
 
     <div class="pg-result-actions">
 
+<!-- ATTACHMENT ANALYSIS -->
+<section style="margin: 24px 0;">
+
+    <h2>Attachment Analysis</h2>
+
+    <p>
+        Total attachments:
+        <strong>{{ result.attachment_count }}</strong>
+    </p>
+
+    <p>
+        Flagged attachments:
+        <strong>{{ result.suspicious_attachment_count }}</strong>
+    </p>
+
+    <p>
+        Attachment risk contribution:
+        <strong>{{ result.attachment_risk_score }}/100</strong>
+    </p>
+
+    {% if not result.attachments %}
+
+        <p>No attachment metadata available for this analysis.</p>
+
+    {% endif %}
+
+    {% for attachment in result.attachments %}
+
+        <div style="
+            border: 1px solid rgba(128, 128, 128, 0.3);
+            border-radius: 10px;
+            padding: 16px;
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        ">
+
+            <h3>
+                {{ attachment.filename or 'Unnamed attachment' }}
+            </h3>
+
+            <p>
+                Extension:
+                {{ attachment.extension or 'Unknown' }}
+            </p>
+
+            <p>
+                Declared MIME type:
+                {{ attachment.content_type }}
+            </p>
+
+            <p>
+                Risk score:
+                {{ attachment.risk_score }}/100
+            </p>
+
+            <p>
+                Risk level:
+                <strong>{{ attachment.risk_level }}</strong>
+            </p>
+
+            {% if attachment.findings %}
+
+                <h4>Detected indicators</h4>
+
+                <ul>
+                    {% for finding in attachment.findings %}
+                        <li>{{ finding }}</li>
+                    {% endfor %}
+                </ul>
+
+            {% else %}
+
+                <p>No metadata risk indicators detected.</p>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+    <p style="opacity: 0.7; font-size: 0.9rem;">
+        Attachment analysis is based on metadata only.
+        File contents have not been scanned for malware.
+        A low risk score does not guarantee safety.
+    </p>
+
+
+</section>
+
         <form method="POST"
               action="{{ url_for('download_report') }}">
 

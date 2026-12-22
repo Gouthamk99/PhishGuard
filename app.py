@@ -151,7 +151,8 @@ def analyze():
             result = analyze_email(
                 email_text,
                 extra_urls=parsed_email["html_urls"],
-                parsed_headers=headers
+                parsed_headers=headers,
+                attachments=parsed_email["attachments"]
             )
 
         else:
@@ -190,7 +191,26 @@ def analyze():
             "sender_domain_flags": result["sender_domain_flags"],
             "impersonation_flags": result["impersonation_flags"],
             "sender_available": bool(result["sender"]),
-            "reply_to_available": bool(result["reply_to"])
+            "reply_to_available": bool(result["reply_to"]),
+
+            "attachment_count": result["attachment_count"],
+            "suspicious_attachment_count": result[
+                "suspicious_attachment_count"
+            ],
+            "attachment_risk_score": result[
+                "attachment_risk_score"
+            ],
+            "attachment_details": [
+                {
+                    "extension": attachment["extension"][:32],
+                    "content_type": attachment["content_type"][:128],
+                    "risk_score": attachment["risk_score"],
+                    "risk_level": attachment["risk_level"],
+                    "findings": attachment["findings"]
+                }
+                for attachment in result["attachments"]
+            ]
+
         }
 
         report_token = report_serializer.dumps(report_data)
