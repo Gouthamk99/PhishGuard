@@ -1,0 +1,702 @@
+[
+    {
+        "id": "LG030",
+        "label": "legitimate",
+        "category": "account_notification",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Access\n\nYour access request has been approved.",
+        "attachments": [],
+        "description": "Synthetic account notification scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG025",
+        "label": "legitimate",
+        "category": "account_notification",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Statement\n\nYour monthly statement is available in the official app.",
+        "attachments": [],
+        "description": "Synthetic account notification scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG028",
+        "label": "legitimate",
+        "category": "account_notification",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Subscription\n\nYour subscription renews next month.",
+        "attachments": [],
+        "description": "Synthetic account notification scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG029",
+        "label": "legitimate",
+        "category": "account_notification",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Verification\n\nYour account verification is complete.",
+        "attachments": [],
+        "description": "Synthetic account notification scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG026",
+        "label": "legitimate",
+        "category": "account_notification",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Profile\n\nYour profile update was successful.",
+        "attachments": [],
+        "description": "Synthetic account notification scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG031",
+        "label": "legitimate",
+        "category": "account_notification",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Alert\n\nUrgent maintenance is scheduled. No action is required.",
+        "attachments": [],
+        "description": "Synthetic account notification scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG024",
+        "label": "legitimate",
+        "category": "account_notification",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Security tip\n\nNever enter your password on unfamiliar websites.",
+        "attachments": [],
+        "description": "Synthetic account notification scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG043",
+        "label": "legitimate",
+        "category": "legitimate_attachment",
+        "difficulty": "medium",
+        "email_text": "From: office@example.com\nSubject: Notes\n\nHere are the notes.",
+        "attachments": [
+            {
+                "filename": "notes.txt",
+                "content_type": "text/plain"
+            }
+        ],
+        "description": "Synthetic legitimate attachment scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG045",
+        "label": "legitimate",
+        "category": "legitimate_attachment",
+        "difficulty": "easy",
+        "email_text": "From: office@example.com\nSubject: Data\n\nHere are the figures.",
+        "attachments": [
+            {
+                "filename": "figures.csv",
+                "content_type": "text/csv"
+            }
+        ],
+        "description": "Synthetic legitimate attachment scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG050",
+        "label": "legitimate",
+        "category": "legitimate_attachment",
+        "difficulty": "hard",
+        "email_text": "From: office@example.com\nSubject: Readme\n\nHere are the project instructions.",
+        "attachments": [
+            {
+                "filename": "README",
+                "content_type": "text/plain"
+            }
+        ],
+        "description": "Synthetic legitimate attachment scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG044",
+        "label": "legitimate",
+        "category": "legitimate_attachment",
+        "difficulty": "hard",
+        "email_text": "From: office@example.com\nSubject: Photo\n\nHere is the team photo.",
+        "attachments": [
+            {
+                "filename": "team.jpg",
+                "content_type": "image/jpeg"
+            }
+        ],
+        "description": "Synthetic legitimate attachment scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG048",
+        "label": "legitimate",
+        "category": "legitimate_attachment",
+        "difficulty": "easy",
+        "email_text": "From: office@example.com\nSubject: Budget\n\nHere is the approved budget template.",
+        "attachments": [
+            {
+                "filename": "budget.xlsm",
+                "content_type": "application/octet-stream"
+            }
+        ],
+        "description": "Synthetic legitimate attachment scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG049",
+        "label": "legitimate",
+        "category": "legitimate_attachment",
+        "difficulty": "medium",
+        "email_text": "From: office@example.com\nSubject: Report\n\nHere is the final report.",
+        "attachments": [
+            {
+                "filename": "report.final.pdf",
+                "content_type": "application/pdf"
+            }
+        ],
+        "description": "Synthetic legitimate attachment scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG003",
+        "label": "legitimate",
+        "category": "legitimate_attachment",
+        "difficulty": "easy",
+        "email_text": "From: accounts@example.com\nSubject: Monthly statement\n\nPlease find the attached monthly statement.",
+        "attachments": [
+            {
+                "filename": "statement.pdf",
+                "content_type": "application/pdf"
+            }
+        ],
+        "description": "Normal financial communication with ordinary PDF metadata."
+    },
+    {
+        "id": "LG005",
+        "label": "legitimate",
+        "category": "personal_communication",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Birthday\n\nHappy birthday! Have a wonderful day.",
+        "attachments": [],
+        "description": "Synthetic personal communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG008",
+        "label": "legitimate",
+        "category": "personal_communication",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Sports\n\nAre you joining our game tomorrow?",
+        "attachments": [],
+        "description": "Synthetic personal communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG010",
+        "label": "legitimate",
+        "category": "personal_communication",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Reminder\n\nUrgent! Bring the house keys.",
+        "attachments": [],
+        "description": "Synthetic personal communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG012",
+        "label": "legitimate",
+        "category": "personal_communication",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Plans\n\nLet us meet at the park.",
+        "attachments": [],
+        "description": "Synthetic personal communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG009",
+        "label": "legitimate",
+        "category": "personal_communication",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Family\n\nPlease call when you are free.",
+        "attachments": [],
+        "description": "Synthetic personal communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG004",
+        "label": "legitimate",
+        "category": "personal_communication",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Dinner\n\nDinner is ready at seven.",
+        "attachments": [],
+        "description": "Synthetic personal communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG007",
+        "label": "legitimate",
+        "category": "personal_communication",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Books\n\nCan I borrow your novel?",
+        "attachments": [],
+        "description": "Synthetic personal communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG040",
+        "label": "legitimate",
+        "category": "transactional_email",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Return\n\nYour return request has been approved.",
+        "attachments": [],
+        "description": "Synthetic transactional email scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG041",
+        "label": "legitimate",
+        "category": "transactional_email",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Ticket\n\nYour event ticket is confirmed.",
+        "attachments": [],
+        "description": "Synthetic transactional email scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG039",
+        "label": "legitimate",
+        "category": "transactional_email",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Offer\n\nLimited time sale at our physical store.",
+        "attachments": [],
+        "description": "Synthetic transactional email scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG037",
+        "label": "legitimate",
+        "category": "transactional_email",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Invoice\n\nYour invoice is available in your account.",
+        "attachments": [],
+        "description": "Synthetic transactional email scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG034",
+        "label": "legitimate",
+        "category": "transactional_email",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Refund\n\nYour refund has been processed.",
+        "attachments": [],
+        "description": "Synthetic transactional email scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG035",
+        "label": "legitimate",
+        "category": "transactional_email",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Delivery\n\nYour parcel will arrive tomorrow.",
+        "attachments": [],
+        "description": "Synthetic transactional email scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG033",
+        "label": "legitimate",
+        "category": "transactional_email",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Receipt\n\nThank you for your purchase.",
+        "attachments": [],
+        "description": "Synthetic transactional email scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG018",
+        "label": "legitimate",
+        "category": "workplace_communication",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Leave\n\nYour leave request has been approved.",
+        "attachments": [],
+        "description": "Synthetic workplace communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG016",
+        "label": "legitimate",
+        "category": "workplace_communication",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Training\n\nComplete the safety training next week.",
+        "attachments": [],
+        "description": "Synthetic workplace communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG014",
+        "label": "legitimate",
+        "category": "workplace_communication",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Incident\n\nUrgent! The office printer is not working.",
+        "attachments": [],
+        "description": "Synthetic workplace communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG013",
+        "label": "legitimate",
+        "category": "workplace_communication",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Meeting\n\nThe team meeting is moved to Friday.",
+        "attachments": [],
+        "description": "Synthetic workplace communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG020",
+        "label": "legitimate",
+        "category": "workplace_communication",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Budget\n\nPlease review the budget figures.",
+        "attachments": [],
+        "description": "Synthetic workplace communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG021",
+        "label": "legitimate",
+        "category": "workplace_communication",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Support\n\nAct now to evacuate during the scheduled drill.",
+        "attachments": [],
+        "description": "Synthetic workplace communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "LG019",
+        "label": "legitimate",
+        "category": "workplace_communication",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Project\n\nThe project milestone is complete.",
+        "attachments": [],
+        "description": "Synthetic workplace communication scenario; intended label: legitimate."
+    },
+    {
+        "id": "PH005",
+        "label": "phishing",
+        "category": "credential_harvesting",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Mailbox quota\n\nYour mailbox is full. Submit your email credentials at https://mailbox.example/form.",
+        "attachments": [],
+        "description": "Synthetic credential harvesting scenario; intended label: phishing."
+    },
+    {
+        "id": "PH009",
+        "label": "phishing",
+        "category": "credential_harvesting",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Account recovery\n\nReply with your current password to restore access.",
+        "attachments": [],
+        "description": "Synthetic credential harvesting scenario; intended label: phishing."
+    },
+    {
+        "id": "PH004",
+        "label": "phishing",
+        "category": "credential_harvesting",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Payroll portal\n\nConfirm your salary details by entering your password at https://payroll.example/login.",
+        "attachments": [],
+        "description": "Synthetic credential harvesting scenario; intended label: phishing."
+    },
+    {
+        "id": "PH010",
+        "label": "phishing",
+        "category": "credential_harvesting",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Shared document\n\nEnter your company credentials to view the document.",
+        "attachments": [],
+        "description": "Synthetic credential harvesting scenario; intended label: phishing."
+    },
+    {
+        "id": "PH011",
+        "label": "phishing",
+        "category": "credential_harvesting",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Security review\n\nSend your one-time authentication code to our support team.",
+        "attachments": [],
+        "description": "Synthetic credential harvesting scenario; intended label: phishing."
+    },
+    {
+        "id": "PH006",
+        "label": "phishing",
+        "category": "credential_harvesting",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Benefits enrollment\n\nProvide your employee sign-in details to complete enrollment.",
+        "attachments": [],
+        "description": "Synthetic credential harvesting scenario; intended label: phishing."
+    },
+    {
+        "id": "PH008",
+        "label": "phishing",
+        "category": "credential_harvesting",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Bank verification\n\nPlease verify your account and supply your bank details.",
+        "attachments": [],
+        "description": "Synthetic credential harvesting scenario; intended label: phishing."
+    },
+    {
+        "id": "PH002",
+        "label": "phishing",
+        "category": "sender_impersonation",
+        "difficulty": "medium",
+        "email_text": "From: support@paypa1.example\nReply-To: agent@external-mail.example\nSubject: Payment notification\n\nPlease review your recent payment.",
+        "attachments": [],
+        "description": "Synthetic brand impersonation with an unrelated reply-to domain."
+    },
+    {
+        "id": "PH033",
+        "label": "phishing",
+        "category": "sender_impersonation",
+        "difficulty": "easy",
+        "email_text": "From: support@paypa1.example\nSubject: Payment notice\n\nReview your payment details.",
+        "attachments": [],
+        "description": "Synthetic sender impersonation scenario; intended label: phishing."
+    },
+    {
+        "id": "PH035",
+        "label": "phishing",
+        "category": "sender_impersonation",
+        "difficulty": "hard",
+        "email_text": "From: orders@amaz0n.example\nSubject: Order notice\n\nConfirm the delivery address.",
+        "attachments": [],
+        "description": "Synthetic sender impersonation scenario; intended label: phishing."
+    },
+    {
+        "id": "PH034",
+        "label": "phishing",
+        "category": "sender_impersonation",
+        "difficulty": "medium",
+        "email_text": "From: help@micros0ft.example\nSubject: Cloud alert\n\nYour files require review.",
+        "attachments": [],
+        "description": "Synthetic sender impersonation scenario; intended label: phishing."
+    },
+    {
+        "id": "PH037",
+        "label": "phishing",
+        "category": "sender_impersonation",
+        "difficulty": "medium",
+        "email_text": "From: billing@netfl1x.example\nSubject: Streaming notice\n\nYour subscription needs attention.",
+        "attachments": [],
+        "description": "Synthetic sender impersonation scenario; intended label: phishing."
+    },
+    {
+        "id": "PH036",
+        "label": "phishing",
+        "category": "sender_impersonation",
+        "difficulty": "easy",
+        "email_text": "From: support@app1e.example\nSubject: Device notice\n\nReview your device registration.",
+        "attachments": [],
+        "description": "Synthetic sender impersonation scenario; intended label: phishing."
+    },
+    {
+        "id": "PH041",
+        "label": "phishing",
+        "category": "sender_impersonation",
+        "difficulty": "hard",
+        "email_text": "From: service@hdfcbank-alert.example\nSubject: Bank notice\n\nConfirm the beneficiary change.",
+        "attachments": [],
+        "description": "Synthetic sender impersonation scenario; intended label: phishing."
+    },
+    {
+        "id": "PH046",
+        "label": "phishing",
+        "category": "suspicious_attachment",
+        "difficulty": "medium",
+        "email_text": "From: billing@example.com\nSubject: Payment\n\nReview the payment slip.",
+        "attachments": [
+            {
+                "filename": "payment.pdf",
+                "content_type": "application/x-msdownload"
+            }
+        ],
+        "description": "Synthetic suspicious attachment scenario; intended label: phishing."
+    },
+    {
+        "id": "PH048",
+        "label": "phishing",
+        "category": "suspicious_attachment",
+        "difficulty": "easy",
+        "email_text": "From: it@example.com\nSubject: Update\n\nRun the supplied update.",
+        "attachments": [
+            {
+                "filename": "update.msi",
+                "content_type": "application/octet-stream"
+            }
+        ],
+        "description": "Synthetic suspicious attachment scenario; intended label: phishing."
+    },
+    {
+        "id": "PH045",
+        "label": "phishing",
+        "category": "suspicious_attachment",
+        "difficulty": "easy",
+        "email_text": "From: dispatch@example.com\nSubject: Delivery\n\nOpen the delivery details.",
+        "attachments": [
+            {
+                "filename": "delivery.lnk",
+                "content_type": "application/octet-stream"
+            }
+        ],
+        "description": "Synthetic suspicious attachment scenario; intended label: phishing."
+    },
+    {
+        "id": "PH050",
+        "label": "phishing",
+        "category": "suspicious_attachment",
+        "difficulty": "hard",
+        "email_text": "From: events@example.com\nSubject: Presentation\n\nReview the presentation.",
+        "attachments": [
+            {
+                "filename": "slides.pptm",
+                "content_type": "application/octet-stream"
+            }
+        ],
+        "description": "Synthetic suspicious attachment scenario; intended label: phishing."
+    },
+    {
+        "id": "PH049",
+        "label": "phishing",
+        "category": "suspicious_attachment",
+        "difficulty": "medium",
+        "email_text": "From: office@example.com\nSubject: Notice\n\nRead the attached notice.",
+        "attachments": [
+            {
+                "filename": "notice.txt.scr",
+                "content_type": "application/octet-stream"
+            }
+        ],
+        "description": "Synthetic suspicious attachment scenario; intended label: phishing."
+    },
+    {
+        "id": "PH043",
+        "label": "phishing",
+        "category": "suspicious_attachment",
+        "difficulty": "medium",
+        "email_text": "From: hr@example.com\nSubject: Payroll\n\nOpen the payroll document.",
+        "attachments": [
+            {
+                "filename": "payroll.xlsm",
+                "content_type": "application/octet-stream"
+            }
+        ],
+        "description": "Synthetic suspicious attachment scenario; intended label: phishing."
+    },
+    {
+        "id": "PH047",
+        "label": "phishing",
+        "category": "suspicious_attachment",
+        "difficulty": "hard",
+        "email_text": "From: photos@example.com\nSubject: Photos\n\nOpen the shared archive.",
+        "attachments": [
+            {
+                "filename": "photos.zip",
+                "content_type": "application/zip"
+            }
+        ],
+        "description": "Synthetic suspicious attachment scenario; intended label: phishing."
+    },
+    {
+        "id": "PH023",
+        "label": "phishing",
+        "category": "suspicious_url",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Payment review\n\nVisit http://payment-review.example/verify.",
+        "attachments": [],
+        "description": "Synthetic suspicious url scenario; intended label: phishing."
+    },
+    {
+        "id": "PH026",
+        "label": "phishing",
+        "category": "suspicious_url",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Refund\n\nComplete your refund at http://refund-form.example/account.",
+        "attachments": [],
+        "description": "Synthetic suspicious url scenario; intended label: phishing."
+    },
+    {
+        "id": "PH032",
+        "label": "phishing",
+        "category": "suspicious_url",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Parcel tracking\n\nTrack your parcel at http://parcel-check.example/track.",
+        "attachments": [],
+        "description": "Synthetic suspicious url scenario; intended label: phishing."
+    },
+    {
+        "id": "PH029",
+        "label": "phishing",
+        "category": "suspicious_url",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Photo album\n\nView https://album-share.example/gallery.",
+        "attachments": [],
+        "description": "Synthetic suspicious url scenario; intended label: phishing."
+    },
+    {
+        "id": "PH031",
+        "label": "phishing",
+        "category": "suspicious_url",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Subscription\n\nUpdate your payment at https://subscription-check.example/update.",
+        "attachments": [],
+        "description": "Synthetic suspicious url scenario; intended label: phishing."
+    },
+    {
+        "id": "PH025",
+        "label": "phishing",
+        "category": "suspicious_url",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Account notice\n\nVisit https://account-check.example:8443/login.",
+        "attachments": [],
+        "description": "Synthetic suspicious url scenario; intended label: phishing."
+    },
+    {
+        "id": "PH024",
+        "label": "phishing",
+        "category": "suspicious_url",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Document share\n\nOpen https://192.0.2.10/document.",
+        "attachments": [],
+        "description": "Synthetic suspicious url scenario; intended label: phishing."
+    },
+    {
+        "id": "PH019",
+        "label": "phishing",
+        "category": "urgency_social_engineering",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Job offer\n\nSend the refundable recruitment deposit to reserve your position.",
+        "attachments": [],
+        "description": "Synthetic urgency social engineering scenario; intended label: phishing."
+    },
+    {
+        "id": "PH013",
+        "label": "phishing",
+        "category": "urgency_social_engineering",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: Executive request\n\nBuy gift cards immediately and send me the codes.",
+        "attachments": [],
+        "description": "Synthetic urgency social engineering scenario; intended label: phishing."
+    },
+    {
+        "id": "PH017",
+        "label": "phishing",
+        "category": "urgency_social_engineering",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Delivery issue\n\nPay a small redelivery fee before tonight.",
+        "attachments": [],
+        "description": "Synthetic urgency social engineering scenario; intended label: phishing."
+    },
+    {
+        "id": "PH021",
+        "label": "phishing",
+        "category": "urgency_social_engineering",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Vendor update\n\nUse the new payment beneficiary for tomorrow’s invoice.",
+        "attachments": [],
+        "description": "Synthetic urgency social engineering scenario; intended label: phishing."
+    },
+    {
+        "id": "PH018",
+        "label": "phishing",
+        "category": "urgency_social_engineering",
+        "difficulty": "hard",
+        "email_text": "From: notice@example.com\nSubject: Confidential request\n\nKeep this between us and purchase vouchers for the client.",
+        "attachments": [],
+        "description": "Synthetic urgency social engineering scenario; intended label: phishing."
+    },
+    {
+        "id": "PH020",
+        "label": "phishing",
+        "category": "urgency_social_engineering",
+        "difficulty": "medium",
+        "email_text": "From: notice@example.com\nSubject: Charity appeal\n\nLimited time to contribute to this fabricated relief fund.",
+        "attachments": [],
+        "description": "Synthetic urgency social engineering scenario; intended label: phishing."
+    },
+    {
+        "id": "PH022",
+        "label": "phishing",
+        "category": "urgency_social_engineering",
+        "difficulty": "easy",
+        "email_text": "From: notice@example.com\nSubject: IT support\n\nInstall the remote support utility requested by our technician.",
+        "attachments": [],
+        "description": "Synthetic urgency social engineering scenario; intended label: phishing."
+    }
+]

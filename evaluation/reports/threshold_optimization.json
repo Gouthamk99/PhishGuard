@@ -1,0 +1,2210 @@
+{
+    "dataset": "development",
+    "total_samples": 70,
+    "thresholds_evaluated": 101,
+    "selection_policy": [
+        "maximize_f1_score",
+        "maximize_recall",
+        "maximize_precision",
+        "maximize_accuracy",
+        "prefer_higher_threshold"
+    ],
+    "baseline": {
+        "threshold": 60,
+        "metrics": {
+            "total_samples": 70,
+            "true_positives": 3,
+            "true_negatives": 35,
+            "false_positives": 0,
+            "false_negatives": 32,
+            "accuracy": 0.5428571428571428,
+            "precision": 1.0,
+            "recall": 0.08571428571428572,
+            "f1_score": 0.15789473684210525,
+            "specificity": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.9142857142857143,
+            "error_rate": 0.45714285714285713,
+            "balanced_accuracy": 0.5428571428571428
+        }
+    },
+    "optimized": {
+        "threshold": 15,
+        "metrics": {
+            "total_samples": 70,
+            "true_positives": 22,
+            "true_negatives": 33,
+            "false_positives": 2,
+            "false_negatives": 13,
+            "accuracy": 0.7857142857142857,
+            "precision": 0.9166666666666666,
+            "recall": 0.6285714285714286,
+            "f1_score": 0.7457627118644068,
+            "specificity": 0.9428571428571428,
+            "false_positive_rate": 0.05714285714285714,
+            "false_negative_rate": 0.37142857142857144,
+            "error_rate": 0.21428571428571427,
+            "balanced_accuracy": 0.7857142857142857
+        }
+    },
+    "comparison": {
+        "accuracy": {
+            "baseline": 0.5428571428571428,
+            "optimized": 0.7857142857142857,
+            "difference": 0.24285714285714288
+        },
+        "precision": {
+            "baseline": 1.0,
+            "optimized": 0.9166666666666666,
+            "difference": -0.08333333333333337
+        },
+        "recall": {
+            "baseline": 0.08571428571428572,
+            "optimized": 0.6285714285714286,
+            "difference": 0.5428571428571428
+        },
+        "f1_score": {
+            "baseline": 0.15789473684210525,
+            "optimized": 0.7457627118644068,
+            "difference": 0.5878679750223015
+        },
+        "specificity": {
+            "baseline": 1.0,
+            "optimized": 0.9428571428571428,
+            "difference": -0.05714285714285716
+        },
+        "false_positive_rate": {
+            "baseline": 0.0,
+            "optimized": 0.05714285714285714,
+            "difference": 0.05714285714285714
+        },
+        "false_negative_rate": {
+            "baseline": 0.9142857142857143,
+            "optimized": 0.37142857142857144,
+            "difference": -0.5428571428571428
+        },
+        "error_rate": {
+            "baseline": 0.45714285714285713,
+            "optimized": 0.21428571428571427,
+            "difference": -0.24285714285714285
+        },
+        "balanced_accuracy": {
+            "baseline": 0.5428571428571428,
+            "optimized": 0.7857142857142857,
+            "difference": 0.24285714285714288
+        }
+    },
+    "top_10_thresholds": [
+        {
+            "threshold": 15,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 22,
+                "true_negatives": 33,
+                "false_positives": 2,
+                "false_negatives": 13,
+                "accuracy": 0.7857142857142857,
+                "precision": 0.9166666666666666,
+                "recall": 0.6285714285714286,
+                "f1_score": 0.7457627118644068,
+                "specificity": 0.9428571428571428,
+                "false_positive_rate": 0.05714285714285714,
+                "false_negative_rate": 0.37142857142857144,
+                "error_rate": 0.21428571428571427,
+                "balanced_accuracy": 0.7857142857142857
+            }
+        },
+        {
+            "threshold": 14,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 22,
+                "true_negatives": 33,
+                "false_positives": 2,
+                "false_negatives": 13,
+                "accuracy": 0.7857142857142857,
+                "precision": 0.9166666666666666,
+                "recall": 0.6285714285714286,
+                "f1_score": 0.7457627118644068,
+                "specificity": 0.9428571428571428,
+                "false_positive_rate": 0.05714285714285714,
+                "false_negative_rate": 0.37142857142857144,
+                "error_rate": 0.21428571428571427,
+                "balanced_accuracy": 0.7857142857142857
+            }
+        },
+        {
+            "threshold": 13,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 22,
+                "true_negatives": 33,
+                "false_positives": 2,
+                "false_negatives": 13,
+                "accuracy": 0.7857142857142857,
+                "precision": 0.9166666666666666,
+                "recall": 0.6285714285714286,
+                "f1_score": 0.7457627118644068,
+                "specificity": 0.9428571428571428,
+                "false_positive_rate": 0.05714285714285714,
+                "false_negative_rate": 0.37142857142857144,
+                "error_rate": 0.21428571428571427,
+                "balanced_accuracy": 0.7857142857142857
+            }
+        },
+        {
+            "threshold": 12,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 22,
+                "true_negatives": 33,
+                "false_positives": 2,
+                "false_negatives": 13,
+                "accuracy": 0.7857142857142857,
+                "precision": 0.9166666666666666,
+                "recall": 0.6285714285714286,
+                "f1_score": 0.7457627118644068,
+                "specificity": 0.9428571428571428,
+                "false_positive_rate": 0.05714285714285714,
+                "false_negative_rate": 0.37142857142857144,
+                "error_rate": 0.21428571428571427,
+                "balanced_accuracy": 0.7857142857142857
+            }
+        },
+        {
+            "threshold": 11,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 22,
+                "true_negatives": 33,
+                "false_positives": 2,
+                "false_negatives": 13,
+                "accuracy": 0.7857142857142857,
+                "precision": 0.9166666666666666,
+                "recall": 0.6285714285714286,
+                "f1_score": 0.7457627118644068,
+                "specificity": 0.9428571428571428,
+                "false_positive_rate": 0.05714285714285714,
+                "false_negative_rate": 0.37142857142857144,
+                "error_rate": 0.21428571428571427,
+                "balanced_accuracy": 0.7857142857142857
+            }
+        },
+        {
+            "threshold": 10,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 9,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 8,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 7,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 6,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        }
+    ],
+    "all_thresholds": [
+        {
+            "threshold": 0,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 35,
+                "true_negatives": 0,
+                "false_positives": 35,
+                "false_negatives": 0,
+                "accuracy": 0.5,
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1_score": 0.6666666666666666,
+                "specificity": 0.0,
+                "false_positive_rate": 1.0,
+                "false_negative_rate": 0.0,
+                "error_rate": 0.5,
+                "balanced_accuracy": 0.5
+            }
+        },
+        {
+            "threshold": 1,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 2,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 3,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 4,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 5,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 6,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 7,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 8,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 9,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 10,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 24,
+                "true_negatives": 27,
+                "false_positives": 8,
+                "false_negatives": 11,
+                "accuracy": 0.7285714285714285,
+                "precision": 0.75,
+                "recall": 0.6857142857142857,
+                "f1_score": 0.7164179104477612,
+                "specificity": 0.7714285714285715,
+                "false_positive_rate": 0.22857142857142856,
+                "false_negative_rate": 0.3142857142857143,
+                "error_rate": 0.2714285714285714,
+                "balanced_accuracy": 0.7285714285714286
+            }
+        },
+        {
+            "threshold": 11,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 22,
+                "true_negatives": 33,
+                "false_positives": 2,
+                "false_negatives": 13,
+                "accuracy": 0.7857142857142857,
+                "precision": 0.9166666666666666,
+                "recall": 0.6285714285714286,
+                "f1_score": 0.7457627118644068,
+                "specificity": 0.9428571428571428,
+                "false_positive_rate": 0.05714285714285714,
+                "false_negative_rate": 0.37142857142857144,
+                "error_rate": 0.21428571428571427,
+                "balanced_accuracy": 0.7857142857142857
+            }
+        },
+        {
+            "threshold": 12,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 22,
+                "true_negatives": 33,
+                "false_positives": 2,
+                "false_negatives": 13,
+                "accuracy": 0.7857142857142857,
+                "precision": 0.9166666666666666,
+                "recall": 0.6285714285714286,
+                "f1_score": 0.7457627118644068,
+                "specificity": 0.9428571428571428,
+                "false_positive_rate": 0.05714285714285714,
+                "false_negative_rate": 0.37142857142857144,
+                "error_rate": 0.21428571428571427,
+                "balanced_accuracy": 0.7857142857142857
+            }
+        },
+        {
+            "threshold": 13,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 22,
+                "true_negatives": 33,
+                "false_positives": 2,
+                "false_negatives": 13,
+                "accuracy": 0.7857142857142857,
+                "precision": 0.9166666666666666,
+                "recall": 0.6285714285714286,
+                "f1_score": 0.7457627118644068,
+                "specificity": 0.9428571428571428,
+                "false_positive_rate": 0.05714285714285714,
+                "false_negative_rate": 0.37142857142857144,
+                "error_rate": 0.21428571428571427,
+                "balanced_accuracy": 0.7857142857142857
+            }
+        },
+        {
+            "threshold": 14,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 22,
+                "true_negatives": 33,
+                "false_positives": 2,
+                "false_negatives": 13,
+                "accuracy": 0.7857142857142857,
+                "precision": 0.9166666666666666,
+                "recall": 0.6285714285714286,
+                "f1_score": 0.7457627118644068,
+                "specificity": 0.9428571428571428,
+                "false_positive_rate": 0.05714285714285714,
+                "false_negative_rate": 0.37142857142857144,
+                "error_rate": 0.21428571428571427,
+                "balanced_accuracy": 0.7857142857142857
+            }
+        },
+        {
+            "threshold": 15,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 22,
+                "true_negatives": 33,
+                "false_positives": 2,
+                "false_negatives": 13,
+                "accuracy": 0.7857142857142857,
+                "precision": 0.9166666666666666,
+                "recall": 0.6285714285714286,
+                "f1_score": 0.7457627118644068,
+                "specificity": 0.9428571428571428,
+                "false_positive_rate": 0.05714285714285714,
+                "false_negative_rate": 0.37142857142857144,
+                "error_rate": 0.21428571428571427,
+                "balanced_accuracy": 0.7857142857142857
+            }
+        },
+        {
+            "threshold": 16,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 20,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 15,
+                "accuracy": 0.7714285714285715,
+                "precision": 0.9523809523809523,
+                "recall": 0.5714285714285714,
+                "f1_score": 0.7142857142857143,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.42857142857142855,
+                "error_rate": 0.22857142857142856,
+                "balanced_accuracy": 0.7714285714285714
+            }
+        },
+        {
+            "threshold": 17,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 20,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 15,
+                "accuracy": 0.7714285714285715,
+                "precision": 0.9523809523809523,
+                "recall": 0.5714285714285714,
+                "f1_score": 0.7142857142857143,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.42857142857142855,
+                "error_rate": 0.22857142857142856,
+                "balanced_accuracy": 0.7714285714285714
+            }
+        },
+        {
+            "threshold": 18,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 20,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 15,
+                "accuracy": 0.7714285714285715,
+                "precision": 0.9523809523809523,
+                "recall": 0.5714285714285714,
+                "f1_score": 0.7142857142857143,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.42857142857142855,
+                "error_rate": 0.22857142857142856,
+                "balanced_accuracy": 0.7714285714285714
+            }
+        },
+        {
+            "threshold": 19,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 20,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 15,
+                "accuracy": 0.7714285714285715,
+                "precision": 0.9523809523809523,
+                "recall": 0.5714285714285714,
+                "f1_score": 0.7142857142857143,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.42857142857142855,
+                "error_rate": 0.22857142857142856,
+                "balanced_accuracy": 0.7714285714285714
+            }
+        },
+        {
+            "threshold": 20,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 20,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 15,
+                "accuracy": 0.7714285714285715,
+                "precision": 0.9523809523809523,
+                "recall": 0.5714285714285714,
+                "f1_score": 0.7142857142857143,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.42857142857142855,
+                "error_rate": 0.22857142857142856,
+                "balanced_accuracy": 0.7714285714285714
+            }
+        },
+        {
+            "threshold": 21,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 14,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 21,
+                "accuracy": 0.6857142857142857,
+                "precision": 0.9333333333333333,
+                "recall": 0.4,
+                "f1_score": 0.56,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6,
+                "error_rate": 0.3142857142857143,
+                "balanced_accuracy": 0.6857142857142857
+            }
+        },
+        {
+            "threshold": 22,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 14,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 21,
+                "accuracy": 0.6857142857142857,
+                "precision": 0.9333333333333333,
+                "recall": 0.4,
+                "f1_score": 0.56,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6,
+                "error_rate": 0.3142857142857143,
+                "balanced_accuracy": 0.6857142857142857
+            }
+        },
+        {
+            "threshold": 23,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 14,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 21,
+                "accuracy": 0.6857142857142857,
+                "precision": 0.9333333333333333,
+                "recall": 0.4,
+                "f1_score": 0.56,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6,
+                "error_rate": 0.3142857142857143,
+                "balanced_accuracy": 0.6857142857142857
+            }
+        },
+        {
+            "threshold": 24,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 14,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 21,
+                "accuracy": 0.6857142857142857,
+                "precision": 0.9333333333333333,
+                "recall": 0.4,
+                "f1_score": 0.56,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6,
+                "error_rate": 0.3142857142857143,
+                "balanced_accuracy": 0.6857142857142857
+            }
+        },
+        {
+            "threshold": 25,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 14,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 21,
+                "accuracy": 0.6857142857142857,
+                "precision": 0.9333333333333333,
+                "recall": 0.4,
+                "f1_score": 0.56,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6,
+                "error_rate": 0.3142857142857143,
+                "balanced_accuracy": 0.6857142857142857
+            }
+        },
+        {
+            "threshold": 26,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 14,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 21,
+                "accuracy": 0.6857142857142857,
+                "precision": 0.9333333333333333,
+                "recall": 0.4,
+                "f1_score": 0.56,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6,
+                "error_rate": 0.3142857142857143,
+                "balanced_accuracy": 0.6857142857142857
+            }
+        },
+        {
+            "threshold": 27,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 14,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 21,
+                "accuracy": 0.6857142857142857,
+                "precision": 0.9333333333333333,
+                "recall": 0.4,
+                "f1_score": 0.56,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6,
+                "error_rate": 0.3142857142857143,
+                "balanced_accuracy": 0.6857142857142857
+            }
+        },
+        {
+            "threshold": 28,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 14,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 21,
+                "accuracy": 0.6857142857142857,
+                "precision": 0.9333333333333333,
+                "recall": 0.4,
+                "f1_score": 0.56,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6,
+                "error_rate": 0.3142857142857143,
+                "balanced_accuracy": 0.6857142857142857
+            }
+        },
+        {
+            "threshold": 29,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 14,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 21,
+                "accuracy": 0.6857142857142857,
+                "precision": 0.9333333333333333,
+                "recall": 0.4,
+                "f1_score": 0.56,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6,
+                "error_rate": 0.3142857142857143,
+                "balanced_accuracy": 0.6857142857142857
+            }
+        },
+        {
+            "threshold": 30,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 14,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 21,
+                "accuracy": 0.6857142857142857,
+                "precision": 0.9333333333333333,
+                "recall": 0.4,
+                "f1_score": 0.56,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6,
+                "error_rate": 0.3142857142857143,
+                "balanced_accuracy": 0.6857142857142857
+            }
+        },
+        {
+            "threshold": 31,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 12,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 23,
+                "accuracy": 0.6571428571428571,
+                "precision": 0.9230769230769231,
+                "recall": 0.34285714285714286,
+                "f1_score": 0.5,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6571428571428571,
+                "error_rate": 0.34285714285714286,
+                "balanced_accuracy": 0.6571428571428571
+            }
+        },
+        {
+            "threshold": 32,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 12,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 23,
+                "accuracy": 0.6571428571428571,
+                "precision": 0.9230769230769231,
+                "recall": 0.34285714285714286,
+                "f1_score": 0.5,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6571428571428571,
+                "error_rate": 0.34285714285714286,
+                "balanced_accuracy": 0.6571428571428571
+            }
+        },
+        {
+            "threshold": 33,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 12,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 23,
+                "accuracy": 0.6571428571428571,
+                "precision": 0.9230769230769231,
+                "recall": 0.34285714285714286,
+                "f1_score": 0.5,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6571428571428571,
+                "error_rate": 0.34285714285714286,
+                "balanced_accuracy": 0.6571428571428571
+            }
+        },
+        {
+            "threshold": 34,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 12,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 23,
+                "accuracy": 0.6571428571428571,
+                "precision": 0.9230769230769231,
+                "recall": 0.34285714285714286,
+                "f1_score": 0.5,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6571428571428571,
+                "error_rate": 0.34285714285714286,
+                "balanced_accuracy": 0.6571428571428571
+            }
+        },
+        {
+            "threshold": 35,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 12,
+                "true_negatives": 34,
+                "false_positives": 1,
+                "false_negatives": 23,
+                "accuracy": 0.6571428571428571,
+                "precision": 0.9230769230769231,
+                "recall": 0.34285714285714286,
+                "f1_score": 0.5,
+                "specificity": 0.9714285714285714,
+                "false_positive_rate": 0.02857142857142857,
+                "false_negative_rate": 0.6571428571428571,
+                "error_rate": 0.34285714285714286,
+                "balanced_accuracy": 0.6571428571428571
+            }
+        },
+        {
+            "threshold": 36,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 37,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 38,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 39,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 40,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 41,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 42,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 43,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 44,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 45,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 46,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 47,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 48,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 49,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 50,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 51,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 52,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 53,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 54,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 55,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 4,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 31,
+                "accuracy": 0.5571428571428572,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1_score": 0.20512820512820512,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.8857142857142857,
+                "error_rate": 0.44285714285714284,
+                "balanced_accuracy": 0.5571428571428572
+            }
+        },
+        {
+            "threshold": 56,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 3,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 32,
+                "accuracy": 0.5428571428571428,
+                "precision": 1.0,
+                "recall": 0.08571428571428572,
+                "f1_score": 0.15789473684210525,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9142857142857143,
+                "error_rate": 0.45714285714285713,
+                "balanced_accuracy": 0.5428571428571428
+            }
+        },
+        {
+            "threshold": 57,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 3,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 32,
+                "accuracy": 0.5428571428571428,
+                "precision": 1.0,
+                "recall": 0.08571428571428572,
+                "f1_score": 0.15789473684210525,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9142857142857143,
+                "error_rate": 0.45714285714285713,
+                "balanced_accuracy": 0.5428571428571428
+            }
+        },
+        {
+            "threshold": 58,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 3,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 32,
+                "accuracy": 0.5428571428571428,
+                "precision": 1.0,
+                "recall": 0.08571428571428572,
+                "f1_score": 0.15789473684210525,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9142857142857143,
+                "error_rate": 0.45714285714285713,
+                "balanced_accuracy": 0.5428571428571428
+            }
+        },
+        {
+            "threshold": 59,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 3,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 32,
+                "accuracy": 0.5428571428571428,
+                "precision": 1.0,
+                "recall": 0.08571428571428572,
+                "f1_score": 0.15789473684210525,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9142857142857143,
+                "error_rate": 0.45714285714285713,
+                "balanced_accuracy": 0.5428571428571428
+            }
+        },
+        {
+            "threshold": 60,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 3,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 32,
+                "accuracy": 0.5428571428571428,
+                "precision": 1.0,
+                "recall": 0.08571428571428572,
+                "f1_score": 0.15789473684210525,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9142857142857143,
+                "error_rate": 0.45714285714285713,
+                "balanced_accuracy": 0.5428571428571428
+            }
+        },
+        {
+            "threshold": 61,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 62,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 63,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 64,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 65,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 66,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 67,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 68,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 69,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 70,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 71,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 72,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 73,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 74,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 75,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 76,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 77,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 78,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 79,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 80,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 81,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 82,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 83,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 84,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 85,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 86,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 87,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 88,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 89,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 90,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 1,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 34,
+                "accuracy": 0.5142857142857142,
+                "precision": 1.0,
+                "recall": 0.02857142857142857,
+                "f1_score": 0.05555555555555555,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.9714285714285714,
+                "error_rate": 0.4857142857142857,
+                "balanced_accuracy": 0.5142857142857142
+            }
+        },
+        {
+            "threshold": 91,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 0,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 35,
+                "accuracy": 0.5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0,
+                "error_rate": 0.5,
+                "balanced_accuracy": 0.5
+            }
+        },
+        {
+            "threshold": 92,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 0,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 35,
+                "accuracy": 0.5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0,
+                "error_rate": 0.5,
+                "balanced_accuracy": 0.5
+            }
+        },
+        {
+            "threshold": 93,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 0,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 35,
+                "accuracy": 0.5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0,
+                "error_rate": 0.5,
+                "balanced_accuracy": 0.5
+            }
+        },
+        {
+            "threshold": 94,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 0,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 35,
+                "accuracy": 0.5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0,
+                "error_rate": 0.5,
+                "balanced_accuracy": 0.5
+            }
+        },
+        {
+            "threshold": 95,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 0,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 35,
+                "accuracy": 0.5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0,
+                "error_rate": 0.5,
+                "balanced_accuracy": 0.5
+            }
+        },
+        {
+            "threshold": 96,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 0,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 35,
+                "accuracy": 0.5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0,
+                "error_rate": 0.5,
+                "balanced_accuracy": 0.5
+            }
+        },
+        {
+            "threshold": 97,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 0,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 35,
+                "accuracy": 0.5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0,
+                "error_rate": 0.5,
+                "balanced_accuracy": 0.5
+            }
+        },
+        {
+            "threshold": 98,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 0,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 35,
+                "accuracy": 0.5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0,
+                "error_rate": 0.5,
+                "balanced_accuracy": 0.5
+            }
+        },
+        {
+            "threshold": 99,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 0,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 35,
+                "accuracy": 0.5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0,
+                "error_rate": 0.5,
+                "balanced_accuracy": 0.5
+            }
+        },
+        {
+            "threshold": 100,
+            "metrics": {
+                "total_samples": 70,
+                "true_positives": 0,
+                "true_negatives": 35,
+                "false_positives": 0,
+                "false_negatives": 35,
+                "accuracy": 0.5,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "specificity": 1.0,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0,
+                "error_rate": 0.5,
+                "balanced_accuracy": 0.5
+            }
+        }
+    ]
+}

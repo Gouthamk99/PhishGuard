@@ -1,3 +1,4 @@
+
 * text=auto
 
 *.py text eol=lf
@@ -12,3 +13,22 @@
 *.png binary
 *.jpg binary
 *.jpeg binary
+
+# Evaluation v1.0 fingerprint-protected files.
+# Preserve exact bytes for reproducible SHA-256 verification.
+
+/analyzer.py -text !eol
+/attachment_analyzer.py -text !eol
+
+/evaluation/datasets/development.json -text !eol
+/evaluation/datasets/email_dataset.json -text !eol
+/evaluation/datasets/holdout.json -text !eol
+
+/evaluation/selected_threshold.json -text !eol
+
+/evaluation/reports/baseline_metrics.json -text !eol
+/evaluation/reports/development_results.json -text !eol
+/evaluation/reports/error_analysis.json -text !eol
+/evaluation/reports/threshold_optimization.json -text !eol
+/evaluation/reports/holdout_results.json -text !eol
+/evaluation/reports/evaluation_summary.md -text !eol
