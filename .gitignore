@@ -40,3 +40,5 @@ htmlcov/
 *.eml
 *.msg
 uploads/
+# Local security audit reports
+security_audit/
