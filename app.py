@@ -292,7 +292,7 @@ def download_report():
         pdf_buffer,
         mimetype="application/pdf",
         as_attachment=True,
-        download_name="PhishGuard_Analysis_Report.pdf"
+        download_name="MailVeyrix_Analysis_Report.pdf"
     )
 
     # Security headers

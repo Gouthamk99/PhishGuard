@@ -73,7 +73,7 @@ class TestPDFReport(unittest.TestCase):
 
         text = self.extract_pdf_text(buffer)
 
-        self.assertIn("PhishGuard", text)
+        self.assertIn("MailVeyrix", text)
 
         self.assertIn(
             "Phishing Email Analysis Report", text

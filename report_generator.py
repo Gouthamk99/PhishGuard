@@ -96,8 +96,8 @@ def generate_pdf_report(result):
     document = SimpleDocTemplate(
         buffer,
         pagesize=A4,
-        title="PhishGuard Analysis Report",
-        author="PhishGuard"
+        title="MailVeyrix Analysis Report",
+        author="MailVeyrix"
     )
 
     styles = getSampleStyleSheet()
@@ -115,7 +115,7 @@ def generate_pdf_report(result):
     elements = []
 
     elements.append(
-        Paragraph("PhishGuard", styles["ReportTitle"])
+        Paragraph("MailVeyrix", styles["ReportTitle"])
     )
 
     elements.append(

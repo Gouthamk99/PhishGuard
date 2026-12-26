@@ -1,4 +1,6 @@
-# PhishGuard
+# MailVeyrix
+
+> Formerly known as PhishGuard. Historical benchmark artifacts retain the original project name to preserve evaluation integrity.
 
 ### Phishing Email Detection & Security Awareness Tool
 
@@ -10,7 +12,7 @@
 
 ## Overview
 
-PhishGuard is a Python-based cybersecurity portfolio project designed to identify potential phishing indicators in suspicious emails and improve user awareness through interactive training.
+MailVeyrix is a Python-based cybersecurity portfolio project designed to identify potential phishing indicators in suspicious emails and improve user awareness through interactive training.
 
 The application uses rule-based detection techniques to analyze email content, URLs, sender information and attachment metadata. It generates explainable risk assessments and downloadable PDF reports.
 
@@ -113,8 +115,8 @@ flowchart TD
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/Gouthamk99/PhishGuard.git
-cd PhishGuard
+git clone https://github.com/Gouthamk99/MailVeyrix.git
+cd MailVeyrix
 ```
 
 ### Create a Virtual Environment
@@ -156,7 +158,7 @@ The application runs locally with Flask debug mode disabled.
 
 ## Detection Methodology
 
-PhishGuard uses a heuristic detection engine that evaluates multiple phishing indicators.
+MailVeyrix uses a heuristic detection engine that evaluates multiple phishing indicators.
 
 ### Email Content Analysis
 
@@ -249,7 +251,7 @@ Detailed results are available in [Evaluation Summary](evaluation/reports/evalua
 
 ## Security Controls
 
-PhishGuard implements several defensive programming practices:
+MailVeyrix implements several defensive programming practices:
 
 - Input validation and request size restrictions
 - Email file size and MIME processing limits
@@ -331,7 +333,7 @@ These findings are point-in-time scanner results and do not guarantee the absenc
 ## Project Structure
 
 ```text
-PhishGuard/
+MailVeyrix/
 ├── app.py
 ├── analyzer.py
 ├── attachment_analyzer.py
@@ -391,7 +393,7 @@ PhishGuard/
 
 ## Educational Disclaimer
 
-PhishGuard is an educational cybersecurity portfolio project. It is not intended to replace enterprise email security gateways, antivirus software or professional malware analysis platforms.
+MailVeyrix is an educational cybersecurity portfolio project. It is not intended to replace enterprise email security gateways, antivirus software or professional malware analysis platforms.
 
 Do not rely solely on its risk score when determining whether an email is safe.
 

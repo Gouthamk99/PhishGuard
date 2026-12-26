@@ -100,7 +100,7 @@ class TestReportRoutes(unittest.TestCase):
         self.assertIn("attachment", disposition)
 
         self.assertIn(
-            "PhishGuard_Analysis_Report.pdf",
+            "MailVeyrix_Analysis_Report.pdf",
             disposition
         )
 
